@@ -36,3 +36,4 @@ Przeanalizujemy przykładowe rozwiązanie pod kątem tego jakie problemy mogą t
 
 OPCJONALNIE, jak starczy czasu
 - demo nr 2 - "semantic search" czyli przykład tego jak szukać produktów bez słów kluczowych oraz filtrów.
+- dlaczego nie Fine Tuning albo MCP?
