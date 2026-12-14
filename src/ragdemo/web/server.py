@@ -10,6 +10,9 @@ answers a handful of JSON requests by calling ``ragdemo.explain``.
     GET  /api/map               2-D map of all chunk embeddings
     POST /api/trace             {"prompt": ..., "gate": bool, "rerank": bool, "guard": bool,
                                  "diversity": bool, "audience": "staff"|"public", "only": [...]}
+
+    GET  /products              the product search explorer
+    POST /api/products          {"prompt": ..., "filters": bool, "vector": bool, "relax": bool}
 """
 
 from __future__ import annotations
@@ -24,12 +27,29 @@ from ragdemo import explain
 from ragdemo.pipeline import Pipeline
 
 _PAGE = Path(__file__).with_name("index.html")
+_PRODUCTS_PAGE = Path(__file__).with_name("products.html")
 
 
 def make_handler(pipeline: Pipeline) -> type[BaseHTTPRequestHandler]:
     explainer = explain.Explainer(pipeline)
     settings = pipeline.settings
     lock = threading.Lock()  # the models and the SQLite connection are shared
+    products: list = []  # the product search, created on first use
+
+    def product_trace(prompt: str, request: dict) -> dict:
+        if not products:
+            from ragdemo.products.search import ProductSearch
+            from ragdemo.products.trace import ProductExplainer
+
+            search = ProductSearch(settings)
+            search.warm_up()
+            products.append(ProductExplainer(search))
+        return products[0].trace(
+            prompt,
+            filters=bool(request.get("filters", True)),
+            vector=bool(request.get("vector", True)),
+            relax=bool(request.get("relax", True)),
+        )
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args) -> None:  # keep the console quiet
@@ -63,6 +83,8 @@ def make_handler(pipeline: Pipeline) -> type[BaseHTTPRequestHandler]:
             query = {k: v[0] for k, v in parse_qs(url.query).items()}
             if url.path == "/":
                 self._send(200, _PAGE.read_bytes(), "text/html; charset=utf-8")
+            elif url.path == "/products":
+                self._send(200, _PRODUCTS_PAGE.read_bytes(), "text/html; charset=utf-8")
             elif url.path == "/api/files":
                 self._answer(lambda: explain.list_files(settings))
             elif url.path == "/api/file":
@@ -81,7 +103,8 @@ def make_handler(pipeline: Pipeline) -> type[BaseHTTPRequestHandler]:
                 self._json({"error": "not found"}, 404)
 
         def do_POST(self) -> None:
-            if urlparse(self.path).path != "/api/trace":
+            path = urlparse(self.path).path
+            if path not in ("/api/trace", "/api/products"):
                 self._json({"error": "not found"}, 404)
                 return
             try:
@@ -93,6 +116,9 @@ def make_handler(pipeline: Pipeline) -> type[BaseHTTPRequestHandler]:
                 return
             if not prompt:
                 self._json({"error": "the prompt is empty"}, 400)
+                return
+            if path == "/api/products":
+                self._answer(lambda: product_trace(prompt, request))
                 return
             self._answer(lambda: explainer.trace(
                 prompt,
@@ -110,6 +136,7 @@ def make_handler(pipeline: Pipeline) -> type[BaseHTTPRequestHandler]:
 def serve(pipeline: Pipeline, port: int = 8000) -> None:
     server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(pipeline))
     print(f"pipeline explorer: http://127.0.0.1:{port}  (Ctrl+C to stop)", flush=True)
+    print(f"product search:    http://127.0.0.1:{port}/products", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

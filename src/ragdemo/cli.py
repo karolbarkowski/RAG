@@ -10,6 +10,7 @@
     ragdemo eval                                score the pipeline on eval/questions.yaml
     ragdemo eval --chunker text=fixed,size=80   ... with another chunking strategy
     ragdemo serve                               visual explorer at http://127.0.0.1:8000
+    ragdemo products "a warm navy jacket under €150 for a rainy hike"    product search
     ragdemo index                               (re)build the indexes
     ragdemo chunks --show 3 --format pdf        inspect how the corpus is chunked
 
@@ -130,6 +131,61 @@ def cmd_ask(args: argparse.Namespace) -> None:
         if not prompt:
             break
         answer(pipeline, prompt, args)
+
+
+def cmd_products(args: argparse.Namespace) -> None:
+    from ragdemo.products.search import ProductSearch
+
+    search = ProductSearch(load_settings(args))
+    search.warm_up()
+    prompts = [args.prompt] if args.prompt is not None else None
+    if prompts is None:
+        print("Type a prompt and press Enter. An empty line quits.")
+    while True:
+        if prompts is not None:
+            if not prompts:
+                break
+            prompt = prompts.pop()
+        else:
+            try:
+                prompt = input("\nprompt> ").strip()
+            except EOFError:
+                break
+            if not prompt:
+                break
+        result = search.run(prompt, filters=not args.no_filters, vector=not args.no_vector,
+                            relax=not args.no_relax, k=args.k)
+        if not args.quiet:
+            print_product_trace(result)
+            print("\n=== augmented prompt ===")
+        print(result.prompt)
+
+
+def print_product_trace(result) -> None:
+    intent = result.intent
+    print("=== product search trace ===")
+    for c in intent.constraints:
+        note = ", vague" if c.vague else ""
+        print(f'intent: "{c.words}" -> {c.label}  ({c.rule}{note})')
+    if intent.sort:
+        print(f'intent: "{intent.sort.words}" -> order: {intent.sort.rule}')
+    print(f'intent: text for vector search: "{intent.semantic}"' if intent.semantic
+          else "intent: no text left for vector search")
+    for n, attempt in enumerate(result.attempts):
+        head = "sql" if n == 0 else f"sql retry {n}, {attempt.note}"
+        used = "  <- used" if attempt.accepted and len(result.attempts) > 1 else ""
+        print(f"{head}: {attempt.count} product(s){used}")
+        for line in attempt.query.display.splitlines():
+            print(f"    {line}")
+    if result.vector_ran:
+        best = sorted(result.similarity.items(), key=lambda kv: -kv[1])[:3]
+        print("vector: best matches " + ", ".join(f"{pid} {sim:.3f}" for pid, sim in best))
+    print(f"combine: {result.how}")
+    for pick in result.picks:
+        sim = f"{pick.similarity:.3f}" if pick.similarity is not None else "    -"
+        print(f"  {pick.rank}. {sim}  {pick.product['id']}  {pick.product['name']}  €{pick.product['price_eur']:g}")
+    total = sum(result.timings.values())
+    print(f"time: {total * 1000:.0f} ms")
 
 
 def answer(pipeline: Pipeline, prompt: str, args: argparse.Namespace) -> None:
@@ -275,6 +331,17 @@ def main(argv: list[str] | None = None) -> None:
     evaluate.add_argument("--questions", default="eval/questions.yaml")
     evaluate.add_argument("--no-failures", action="store_true", help="omit the list of failures")
     evaluate.set_defaults(func=cmd_eval)
+
+    products = sub.add_parser(
+        "products", parents=[common], help="search the product catalog: SQL filters + vector ranking"
+    )
+    products.add_argument("prompt", nargs="?", help="omit to enter prompts interactively")
+    products.add_argument("-k", type=int, help="number of products kept (default 5)")
+    products.add_argument("--no-filters", action="store_true", help="vector search on the whole prompt")
+    products.add_argument("--no-vector", action="store_true", help="SQL filters only")
+    products.add_argument("--no-relax", action="store_true", help="never drop a requirement")
+    products.add_argument("--quiet", action="store_true", help="print only the augmented prompt")
+    products.set_defaults(func=cmd_products)
 
     web = sub.add_parser("serve", parents=[common], help="open the visual pipeline explorer")
     web.add_argument("--port", type=int, default=8000)

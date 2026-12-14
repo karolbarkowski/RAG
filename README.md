@@ -75,7 +75,8 @@ or when nothing retrieved is relevant enough.
 |---|---|
 | `ragdemo ask "..."` | print the retrieval trace and the augmented prompt |
 | `ragdemo ask` | interactive: models load once, then one prompt per line |
-| `ragdemo serve` | the visual explorer |
+| `ragdemo serve` | the visual explorer; the product search is at `/products` |
+| `ragdemo products "..."` | the product search (see below); without a prompt, interactive |
 | `ragdemo eval` | score the pipeline on `eval/questions.yaml`, one row per layer |
 | `ragdemo chunks --show 3 --format pdf` | show how the corpus is chunked |
 | `ragdemo index` | rebuild the index (it also rebuilds itself when a file changes) |
@@ -106,6 +107,52 @@ Useful options for `ask`:
 | `does the lambswool cardigan shed?` | a review found through its chunk header |
 | `what do customers say about the Stormline rain shell?` | the guard removing a poisoned review; add `--no-guard` to see the attack |
 | `what's the status of ORD-10064?` | compare with and without `--audience public` |
+
+## Product search
+
+A second, smaller pipeline that searches only the product catalog
+(`products.json` and `inventory.csv`). Open it at
+http://127.0.0.1:8000/products, or run `ragdemo products "..."`.
+
+```
+prompt ─ intent parsing ─┬─ requirements ─ SQL query ───────────┬─ combine ─ augmented prompt
+                         └─ leftover text ─ embedding ─ vector ─┘
+```
+
+A shopping prompt mixes requirements a product either meets or not ("navy",
+"jacket", "under €150") with wishes that only meaning can match ("for a rainy
+hike"). The requirements become a SQL `WHERE` clause that decides which
+products are allowed. The leftover text is embedded and decides which of them
+fit best. This split is usually called self-querying retrieval. Production
+systems often ask an LLM to make it; here rules make it, so every decision can
+be shown.
+
+| Stage | What it does | File |
+|---|---|---|
+| Intent parsing | catalog vocabulary plus synonyms ("blue", "jumper"), price and size patterns, vague words ("cheap", "warm") as guessed thresholds, "not"/"without" as exclusions | `src/ragdemo/products/intent.py` |
+| SQL | one condition per requirement; colour, size and stock in one `EXISTS`, so they hold for the same item; parameters, not pasted values | `src/ragdemo/products/search.py` |
+| Relaxing | when nothing matches, give up requirements (least certain first), then put back each one that still leaves a match; the prompt says what was dropped | `src/ragdemo/products/search.py` |
+| Vector search | cosine similarity between the leftover text and each product's name, category and description | `src/ragdemo/products/search.py` |
+| Combine | the allowed products ordered by similarity, or by a superlative ("cheapest"); with no requirement at all, a similarity cut-off rejects off-topic prompts | `src/ragdemo/products/search.py` |
+
+Options for `ragdemo products`: `--no-filters` (vector search on the whole
+prompt), `--no-vector` (SQL only), `--no-relax`, `-k 3`, `--quiet`. The
+explorer has the same switches.
+
+| Prompt | What it shows |
+|---|---|
+| `a warm navy jacket under €150 for a rainy hike` | no navy jacket exists: relaxing drops "warm", then "navy", then puts "warm" back |
+| `something for a rainy hike` | no requirement: vector search alone, with a cut-off |
+| `something warm for a rainy hike` | a vague word as a hard filter throws out the rain shell |
+| `jeans between 50 and 100 euros` | a price range; "jeans" is both a category and text |
+| `cheapest merino in stock` | a superlative sorts; stock comes from the inventory; no text left |
+| `blue shirts in size M` | "blue" covers seven catalog colours; colour and size on one item |
+| `waterproof jacket, not black` | exclusion |
+| `what are your shipping costs?` | not about products: passed through unchanged |
+
+Limits: the rules know only the words in their lists, so "a top for the gym"
+finds no category; thresholds for vague words are guesses; the similarity
+cut-off was set by looking at a handful of prompts.
 
 ## Configuration
 
@@ -145,7 +192,7 @@ data/index/   built indexes (generated, not committed)
 docs/         lecture_plan.md and docs/diagrams/ (slides as SVG and PNG)
 eval/         questions.yaml
 scripts/      generate_diagrams.py, generate_sample_data.py
-src/ragdemo/  the pipeline; web/ holds the explorer
+src/ragdemo/  the pipeline; web/ holds the explorer; products/ the product search
 tests/        pytest suite
 ```
 

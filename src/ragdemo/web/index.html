@@ -25,6 +25,8 @@ header button { font: inherit; color: #fff; background: transparent; border: 1px
 header button:hover { border-color: rgba(255,255,255,.45); }
 header button.on { background: #fff; color: var(--accent); }
 header .zoom { margin-left: auto; display: flex; gap: .25rem; }
+header a.out { color: #fff; opacity: .85; text-decoration: none; border: 1px solid rgba(255,255,255,.35); padding: .3rem .8rem; border-radius: 6px; }
+header a.out:hover { opacity: 1; border-color: #fff; }
 main { max-width: 1500px; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   padding: 1rem 1.2rem; margin-bottom: 1rem; }
@@ -163,6 +165,7 @@ svg text { font-family: system-ui, "Segoe UI", sans-serif; }
     <button id="tab-ingest">1 · Ingestion: files → chunks</button>
     <button id="tab-query" class="on">2 · Query: prompt → augmented prompt</button>
   </div>
+  <a class="out" href="/products" title="A second pipeline: SQL filters + vector ranking over the product catalog">Product search →</a>
   <div class="zoom"><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Larger text">A+</button></div>
 </header>
 

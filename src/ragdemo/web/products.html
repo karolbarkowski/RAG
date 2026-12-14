@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product search explorer</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1b19; --muted: #6b675f; --line: #dcd8cf;
+  --accent: #1f3a5f; --soft: #eef1f5;
+  --vector: #1d4ed8; --both: #6d28d9; --sql: #be185d;
+  --ok: #15803d; --no: #b91c1c; --mark: #fde68a;
+  /* one colour per kind of requirement */
+  --f-product: #334155; --f-category: #15803d; --f-collection: #0f766e; --f-colour: #c026d3;
+  --f-material: #7c3aed; --f-price: #b45309; --f-fit: #0369a1; --f-season: #4d7c0f;
+  --f-warmth: #dc2626; --f-waterproof: #0891b2; --f-size: #9333ea; --f-stock: #475569; --f-sort: #a16207;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; align-items: center; gap: 1.25rem; padding: .7rem 1.5rem; background: var(--accent); color: #fff; }
+header h1 { font-size: 1.15rem; margin: 0; font-weight: 600; letter-spacing: .01em; }
+header a { color: #fff; opacity: .85; text-decoration: none; border: 1px solid rgba(255,255,255,.35); padding: .3rem .8rem; border-radius: 6px; }
+header a:hover { opacity: 1; border-color: #fff; }
+header button { font: inherit; color: #fff; background: transparent; border: 1px solid transparent; padding: .35rem .9rem; border-radius: 6px; cursor: pointer; }
+header button:hover { border-color: rgba(255,255,255,.45); }
+header .zoom { margin-left: auto; display: flex; gap: .25rem; }
+main { max-width: 1500px; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .2rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+p.why { color: var(--muted); margin: 0 0 .9rem; max-width: 64rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+code, pre, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .88em; }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0; }
+button.btn, input[type=text] { font: inherit; padding: .45rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+button.btn { cursor: pointer; }
+button.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.btn:disabled { opacity: .45; cursor: default; }
+.ask { display: flex; gap: .6rem; }
+.ask input[type=text] { flex: 1; font-size: 1.1rem; padding: .6rem .8rem; }
+.options { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .7rem; align-items: center; }
+.options label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.chip { font-size: .85rem; padding: .2rem .65rem; border-radius: 999px; border: 1px solid var(--line); background: var(--soft); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+
+#diagram { width: 100%; height: auto; display: block; }
+#diagram .node rect { fill: #fff; stroke: #9aa3ad; stroke-width: 1.5; rx: 8; }
+#diagram .node text { font-size: 15px; fill: var(--ink); pointer-events: none; }
+#diagram .node text.sub { font-size: 12px; fill: var(--muted); }
+#diagram .node { cursor: pointer; }
+#diagram .node.off rect { fill: #f1efea; stroke: #d5d1c7; stroke-dasharray: 4 3; }
+#diagram .node.off text { fill: #a8a399; }
+#diagram .node.done rect { fill: #e8f0e9; stroke: #6b9a73; }
+#diagram .node.cur rect { fill: #fff7d6; stroke: #b7791f; stroke-width: 3; }
+#diagram .edge { fill: none; stroke: #b9b4a8; stroke-width: 1.6; }
+#diagram .edge.live { stroke: #4b6b8a; stroke-width: 2.2; }
+#diagram .edge.off { stroke-dasharray: 4 4; stroke: #d8d4ca; }
+#diagram text.lane { font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+#diagram text.time { font-size: 11px; fill: #6b675f; }
+.stepper { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.stepper .count { color: var(--muted); font-size: .9rem; }
+
+.badge { display: inline-block; font-size: .78rem; padding: .08rem .5rem; border-radius: 999px; color: #fff; background: var(--muted); vertical-align: middle; white-space: nowrap; }
+.badge.sql { background: var(--sql); } .badge.vector { background: var(--vector); } .badge.both { background: var(--both); }
+.badge.ok { background: var(--ok); } .badge.no { background: var(--no); } .badge.vague { background: #a16207; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+tr.out td { color: #a8a399; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.verdict { font-size: 1.05rem; padding: .6rem .9rem; border-radius: 8px; background: var(--soft); border-left: 5px solid var(--accent); margin: .8rem 0; }
+.verdict.no { border-left-color: var(--no); background: #fbeeee; }
+.verdict.ok { border-left-color: var(--ok); background: #edf6ee; }
+.verdict.warn { border-left-color: #b7791f; background: #fff7e6; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0; font-size: .85rem; }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
+svg text { font-family: system-ui, "Segoe UI", sans-serif; }
+.hidden { display: none !important; }
+
+/* the prompt, with what each part became */
+.said { font-size: 1.35rem; line-height: 1.4; padding: .4rem .2rem 1rem; display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem .35rem; }
+.said .req { display: inline-flex; flex-direction: column; align-items: center; }
+.said .req b { border-radius: 5px; padding: .1rem .4rem; color: #fff; font-weight: 500; }
+.said .req small { font-size: .72rem; margin-top: .2rem; white-space: nowrap; color: var(--muted); font-weight: 600; }
+.said .req.keep b { outline: 2px dashed var(--vector); outline-offset: 2px; }
+.said .rest { border-bottom: 3px solid var(--vector); }
+.said .gone { color: #a8a399; text-decoration: line-through; }
+.words { display: flex; flex-wrap: wrap; gap: .35rem; }
+.word { border: 1px solid var(--line); border-radius: 6px; padding: .15rem .5rem; background: #fff; }
+.word.kept { border-color: var(--vector); color: var(--vector); background: #eef3fe; }
+.word.dropped { color: #a8a399; text-decoration: line-through; background: #f1efea; }
+.swatch { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; margin-right: .35rem; vertical-align: 0; }
+
+/* SQL */
+.sql { border: 1px solid var(--line); border-radius: 8px; padding: .7rem .9rem; background: #fcf8fa; font-family: ui-monospace, Consolas, monospace; font-size: .86rem; white-space: pre-wrap; }
+.sql .kw { color: var(--sql); font-weight: 700; }
+.attempt { border-left: 4px solid var(--line); padding-left: .8rem; margin: .8rem 0; }
+.attempt.empty { border-left-color: var(--no); } .attempt.found { border-left-color: var(--ok); }
+.schema { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.schema div.t { border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; background: #fff; }
+.schema b { color: var(--sql); }
+
+/* embedding strip and similarity rows */
+.strip { display: grid; grid-template-columns: repeat(64, 1fr); gap: 1px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--line); }
+.strip div { height: .85rem; }
+.sim { display: grid; grid-template-columns: 17rem 1fr 6rem; gap: .7rem; align-items: center; padding: .16rem 0; }
+.sim .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sim .track { position: relative; height: 1rem; background: #f1efea; border-radius: 4px; }
+.sim .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--both); }
+.sim.out .fill { background: #cfcac0; } .sim.out .name, .sim.out .val { color: #a8a399; }
+.sim.vec .fill { background: var(--vector); }
+.sim .cutline { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--no); }
+.sim.cut .fill { background: #cfcac0; }
+
+/* final list and prompt */
+.pick { display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem .8rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.pick .rank { font-weight: 700; font-size: 1.2rem; color: var(--muted); }
+.prompt { border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; background: #fff; font-family: ui-monospace, Consolas, monospace; font-size: .85rem; white-space: pre-wrap; word-break: break-word; }
+.prompt span.instruction { background: #e5e7eb; }
+.prompt span.question { background: var(--mark); font-weight: 600; }
+.prompt span.filters { display: block; border-left: 5px solid var(--sql); background: #fcebf3; padding: .3rem .6rem; }
+.prompt span.product { display: block; border-left: 5px solid; padding: .3rem .6rem; }
+.prompt span.product.o-both { border-color: var(--both); background: #f1ebfd; }
+.prompt span.product.o-sql { border-color: var(--sql); background: #fcebf3; }
+.prompt span.product.o-vector { border-color: var(--vector); background: #eaf0fe; }
+.rr { display: grid; grid-template-columns: 12rem 1fr 9rem; gap: .8rem; align-items: center; padding: .22rem 0; }
+.rr .track { position: relative; height: 1.1rem; background: #f1efea; border-radius: 4px; }
+.rr .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--ok); }
+@media (max-width: 1000px) { .two, .schema { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Product search explorer</h1>
+  <a href="/" title="The full RAG pipeline over every file">← RAG pipeline explorer</a>
+  <div class="zoom"><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Larger text">A+</button></div>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="ask">
+      <input id="prompt" type="text" placeholder="What are you looking for? e.g. a warm navy jacket under €150 for a rainy hike" autocomplete="off">
+      <button class="btn primary" id="run">Search</button>
+    </div>
+    <div class="options">
+      <label title="Turn requirements into a SQL WHERE clause"><input type="checkbox" id="opt-filters" checked> SQL filters</label>
+      <label title="Rank by meaning with embeddings"><input type="checkbox" id="opt-vector" checked> vector search</label>
+      <label title="When no product meets every requirement, give up the least certain ones until something matches"><input type="checkbox" id="opt-relax" checked> relax filters when nothing matches</label>
+    </div>
+    <div class="chips" id="examples"></div>
+  </div>
+
+  <div class="panel hidden" id="flow">
+    <svg id="diagram" viewBox="0 0 1230 205" role="img" aria-label="Product search stages"></svg>
+    <div class="stepper">
+      <button class="btn" id="prev">◀ Back</button>
+      <button class="btn primary" id="next">Next step ▶</button>
+      <span class="count" id="count"></span>
+      <span class="muted small">Click a box, or use the ← → keys.</span>
+      <span class="count" id="total" style="margin-left:auto"></span>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="stage"></div>
+  <div class="panel" id="hint">
+    <h2>Search the catalog by requirement and by meaning</h2>
+    <p class="why" style="margin-bottom:0">A shopping prompt mixes two kinds of request. <b>"navy", "jacket", "under €150"</b> are requirements a product either meets or not: they become a <b style="color:var(--sql)">SQL query</b>. <b>"for a rainy hike"</b> is not stored in any column: it is a matter of meaning and goes to <b style="color:var(--vector)">vector search</b>. The first decides which products are allowed, the second which of them fit best. This page shows each step for the 20 products in <code>products.json</code> and <code>inventory.csv</code>. Nothing is sent to an LLM: the result is the prompt an LLM would receive.</p>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n, d = 2) => Number(n).toFixed(d);
+const euro = (n) => "€" + Number(n).toLocaleString("en", { maximumFractionDigits: 2 });
+const ms = (v) => v >= 100 ? `${Math.round(v)} ms` : v >= 1 ? `${v.toFixed(1)} ms` : `${v.toFixed(2)} ms`;
+const fieldColour = (f) => `var(--f-${f})`;
+async function api(path, body) {
+  const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+let zoom = 16;
+const setZoom = (d) => { zoom = Math.max(12, Math.min(26, zoom + d)); document.documentElement.style.fontSize = zoom + "px"; };
+$("bigger").onclick = () => setZoom(2);
+$("smaller").onclick = () => setZoom(-2);
+
+const EXAMPLES = [
+  "a warm navy jacket under €150 for a rainy hike",
+  "something for a rainy hike",
+  "something warm for a rainy hike",
+  "jeans between 50 and 100 euros",
+  "cheapest merino in stock",
+  "blue shirts in size M",
+  "waterproof jacket, not black",
+  "a jumper that is not itchy",
+  "the warmest knitwear without wool",
+  "Tundra parka",
+  "gift for someone who loves the outdoors",
+  "what are your shipping costs?",
+];
+$("examples").innerHTML = EXAMPLES.map((e) => `<span class="chip">${esc(e)}</span>`).join("");
+$("examples").onclick = (event) => { if (event.target.classList.contains("chip")) { $("prompt").value = event.target.textContent; run(); } };
+
+const STAGES = [
+  { key: "prompt", title: "Prompt", x: 8, y: 76 },
+  { key: "intent", title: "Intent parsing", x: 196, y: 76 },
+  { key: "sql", title: "SQL filter", x: 420, y: 18 },
+  { key: "embed", title: "Embedding", x: 420, y: 134 },
+  { key: "vector", title: "Vector search", x: 624, y: 134 },
+  { key: "combine", title: "Combine", x: 848, y: 76 },
+  { key: "output", title: "Augmented prompt", x: 1066, y: 76 },
+];
+const EDGES = [["prompt", "intent"], ["intent", "sql"], ["intent", "embed"], ["embed", "vector"], ["sql", "combine"], ["vector", "combine"], ["combine", "output"]];
+const W = 156, H = 54;
+const TIMED = { intent: ["intent"], sql: ["sql"], embed: ["embed"], vector: ["vector"], combine: ["combine"], output: ["assembly"] };
+let trace = null, step = 0;
+
+function status(t) {
+  const n = t.constraints.length, sql = t.sql, last = sql.attempts[sql.attempts.length - 1];
+  const filtering = t.options.filters && sql.ran;
+  return {
+    prompt: { sub: `${t.query.split(/\s+/).length} words`, on: true },
+    intent: { sub: t.options.filters ? `${n} requirement${n === 1 ? "" : "s"}${t.semantic ? " + text" : ""}` : "switched off", on: t.options.filters },
+    sql: { sub: !sql.ran ? "not run" : `${last.count} of ${t.catalog_size} pass` + (sql.dropped.length ? ", relaxed" : ""), on: filtering },
+    embed: { sub: t.vector.ran ? `${t.settings.dimensions} numbers` : t.options.vector ? "no text left" : "switched off", on: t.vector.ran },
+    vector: { sub: t.vector.ran ? `${t.vector.scores.length} products scored` : "not run", on: t.vector.ran },
+    combine: { sub: t.combine.picks.length ? `${t.combine.picks.length} product${t.combine.picks.length === 1 ? "" : "s"} kept` : "nothing kept", on: sql.ran },
+    output: { sub: t.changed ? "products attached" : "unchanged", on: true },
+  };
+}
+function stageTime(t, key) {
+  const laps = (TIMED[key] || []).filter((lap) => lap in t.timings);
+  return laps.length ? laps.reduce((a, lap) => a + t.timings[lap], 0) : null;
+}
+function drawDiagram() {
+  const st = status(trace), at = Object.fromEntries(STAGES.map((s) => [s.key, s]));
+  let svg = `<text class="lane" x="${at.sql.x + W / 2}" y="12" text-anchor="middle" fill="var(--sql)">WHICH PRODUCTS ARE ALLOWED</text>` +
+    `<text class="lane" x="${(at.embed.x + at.vector.x + W) / 2}" y="${at.embed.y + H + 28}" text-anchor="middle" fill="var(--vector)">WHICH FIT THE MEANING BEST</text>`;
+  for (const [a, b] of EDGES) {
+    const A = at[a], B = at[b], x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2, mid = (x1 + x2) / 2;
+    const live = { prompt: trace.sql.ran, combine: trace.changed }[a] ?? (st[b].on && (b !== "combine" || st[a].on));
+    svg += `<path class="edge ${live ? "live" : "off"}" d="M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}"/>`;
+  }
+  STAGES.forEach((s, i) => {
+    const cls = i === step ? "cur" : !st[s.key].on ? "off" : i < step ? "done" : "";
+    svg += `<g class="node ${cls}" data-i="${i}"><rect x="${s.x}" y="${s.y}" width="${W}" height="${H}"/>` +
+      `<text x="${s.x + W / 2}" y="${s.y + 22}" text-anchor="middle" font-weight="600">${s.title}</text>` +
+      `<text class="sub" x="${s.x + W / 2}" y="${s.y + 41}" text-anchor="middle">${esc(st[s.key].sub)}</text></g>`;
+    const time = stageTime(trace, s.key);
+    if (time !== null && st[s.key].on) svg += `<text class="time" x="${s.x + W / 2}" y="${s.y + H + 13}" text-anchor="middle">${ms(time)}</text>`;
+  });
+  $("diagram").innerHTML = svg;
+  $("count").textContent = `Step ${step + 1} of ${STAGES.length}: ${STAGES[step].title}`;
+  $("total").textContent = `Whole search: ${ms(Object.values(trace.timings).reduce((a, b) => a + b, 0))}`;
+  $("prev").disabled = step === 0;
+  $("next").disabled = step === STAGES.length - 1;
+}
+$("diagram").onclick = (event) => { const node = event.target.closest(".node"); if (node) go(+node.dataset.i); };
+function go(i) { step = Math.max(0, Math.min(STAGES.length - 1, i)); drawDiagram(); $("stage").innerHTML = RENDER[STAGES[step].key](trace); }
+$("prev").onclick = () => go(step - 1);
+$("next").onclick = () => go(step + 1);
+document.addEventListener("keydown", (event) => {
+  if (!trace || event.target.tagName === "INPUT") return;
+  if (event.key === "ArrowRight") go(step + 1);
+  if (event.key === "ArrowLeft") go(step - 1);
+});
+
+async function run() {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) return;
+  $("run").disabled = true; $("run").textContent = "Searching…";
+  try {
+    trace = await api("/api/products", { prompt, filters: $("opt-filters").checked, vector: $("opt-vector").checked, relax: $("opt-relax").checked });
+    $("flow").classList.remove("hidden"); $("stage").classList.remove("hidden"); $("hint").classList.add("hidden");
+    go(0);
+  } catch (error) {
+    $("hint").classList.remove("hidden"); $("hint").innerHTML = `<b>Error:</b> ${esc(error.message)}`;
+  } finally { $("run").disabled = false; $("run").textContent = "Search"; }
+}
+$("run").onclick = run;
+$("prompt").addEventListener("keydown", (event) => { if (event.key === "Enter") run(); });
+
+/* ---------- shared pieces ---------- */
+
+// The prompt with every requirement coloured and labelled, and the text left for vector search underlined.
+function saidHtml(t) {
+  const marks = t.constraints.map((c) => ({ ...c, kind: "req" }));
+  if (t.sort) marks.push({ ...t.sort, kind: "req", field: "sort", label: t.sort.rule });
+  marks.sort((a, b) => a.start - b.start);
+  let out = "", at = 0;
+  for (const m of marks) {
+    out += plain(t.query.slice(at, m.start));
+    out += `<span class="req ${m.keep ? "keep" : ""}" title="${esc(m.rule)}"><b style="background:${fieldColour(m.field)}">${esc(t.query.slice(m.start, m.end))}</b><small>${esc(m.label)}</small></span>`;
+    at = m.end;
+  }
+  return `<div class="said">${out + plain(t.query.slice(at))}</div>`;
+  function plain(s) {
+    // Underline the words that go to vector search, strike the ones dropped as filler.
+    return s.replace(/[^\W_]+(?:['’-][^\W_]+)*|[\W_]+/gu, (w) => {
+      if (!/[^\W_]/u.test(w)) return w.trim() ? `<span>${esc(w.trim())}</span>` : "";
+      const hit = t.words.find((x) => x.word === w && !x._used);
+      if (!hit) return esc(w);
+      hit._used = true;
+      return hit.kept && t.semantic ? `<span class="rest">${esc(w)}</span>` : `<span class="gone" title="no meaning for a product search">${esc(w)}</span>`;
+    });
+  }
+}
+function resetWords(t) { t.words.forEach((w) => delete w._used); }
+const notRun = (what, why) => `<div class="verdict">${what} did not run for this prompt. ${why}</div>`;
+function highlightSql(sql) {
+  return esc(sql).replace(/\b(SELECT|FROM|WHERE|AND|NOT|IN|EXISTS|BETWEEN|ORDER BY|AS|ASC|DESC)\b/g, '<span class="kw">$1</span>');
+}
+function productMap(t) {
+  const m = t.vector.map, Wd = 520, Hd = 360, pad = 30;
+  const xs = m.points.map((p) => p.x).concat(m.query[0]), ys = m.points.map((p) => p.y).concat(m.query[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sx = (x) => pad + (Wd - 2 * pad) * (x - x0) / ((x1 - x0) || 1), sy = (y) => Hd - pad - (Hd - 2 * pad) * (y - y0) / ((y1 - y0) || 1);
+  const picked = new Map(t.combine.picks.map((p) => [p.id, p.rank]));
+  const filtering = t.sql.ran && t.options.filters && t.constraints.length;
+  let svg = "", lines = "";
+  const qx = sx(m.query[0]), qy = sy(m.query[1]);
+  for (const p of m.points) {
+    const x = sx(p.x), y = sy(p.y), allowed = !filtering || p.passed;
+    if (picked.has(p.id)) lines += `<line x1="${qx}" y1="${qy}" x2="${x}" y2="${y}" stroke="var(--both)" stroke-width="1.2" opacity=".55"/>`;
+    svg += `<circle cx="${x}" cy="${y}" r="${picked.has(p.id) ? 7 : 5}" fill="${allowed ? (filtering ? "var(--both)" : "var(--vector)") : "#d5d1c7"}" stroke="${picked.has(p.id) ? "#111" : "#fff"}" stroke-width="1.5"><title>${esc(p.name)}</title></circle>
+      <text x="${x + 9}" y="${y + 4}" font-size="11" fill="${allowed ? "#1c1b19" : "#b5b0a6"}">${esc(p.name.split(" ").slice(0, 2).join(" "))}</text>`;
+  }
+  const star = `<path d="M${qx},${qy - 12} L${qx + 10},${qy + 8} L${qx - 10},${qy + 8} Z" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>the prompt</title></path>`;
+  return `<svg viewBox="0 0 ${Wd + 80} ${Hd}" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff">${lines}${svg}${star}</svg>
+    <div class="legend"><span><i style="background:#dc2626;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>the prompt</span>${filtering ? `<span><i style="background:var(--both)"></i>passed the SQL filter</span><span><i style="background:#d5d1c7"></i>filtered out</span>` : `<span><i style="background:var(--vector)"></i>product</span>`}<span>outlined = kept</span></div>
+    <p class="muted small">Each dot is one product's description. The ${t.settings.dimensions} dimensions are squeezed into two for this picture (${Math.round(100 * m.explained)}% of the variation kept), so distances on the map are only a rough guide.</p>`;
+}
+
+/* ---------- one renderer per stage ---------- */
+const RENDER = {
+  prompt(t) {
+    return `<h2>The prompt, and the data it is searched against</h2>
+      <p class="why">A product search does not see a document collection. It sees records with fields. Some parts of the prompt can be checked against those fields exactly; the rest has to be matched by meaning. The first step is to tell them apart.</p>
+      <div class="prompt" style="font-size:1.1rem"><span class="question">${esc(t.query)}</span></div>
+      <h3>What the data offers: three tables, built from <code>products.json</code> and <code>inventory.csv</code></h3>
+      <div class="schema">
+        <div class="t"><b>products</b> <span class="muted small">${t.catalog_size} rows</span><br><span class="mono small">id, name, category, collection, price_eur, fit, season, waterproof, warmth</span><p class="muted small" style="margin:.3rem 0 0">One row per product. Warmth is a 0–5 scale; waterproof is 0 or 1.</p></div>
+        <div class="t"><b>materials</b><br><span class="mono small">product_id, material, percent</span><p class="muted small" style="margin:.3rem 0 0">One row per material in a product: "88% recycled nylon".</p></div>
+        <div class="t"><b>variants</b><br><span class="mono small">sku, product_id, color, size, stock</span><p class="muted small" style="margin:.3rem 0 0">One row per item on a shelf: colour × size, with stock. "Navy in M, in stock" is one row here.</p></div>
+      </div>
+      <p class="muted" style="margin-top:.8rem">The descriptions ("Three-layer hardshell that keeps you dry…") are free text. No column says "good for a rainy hike"; only vector search can use them.</p>`;
+  },
+  intent(t) {
+    resetWords(t);
+    if (!t.options.filters) return `<h2>Intent parsing</h2>${notRun("Intent parsing", "SQL filters are switched off, so the whole prompt goes to vector search as it is.")}
+      <p class="muted">Compare with the filters on: words like "under €150" mean nothing to an embedding model, which will happily rank a €259 parka first.</p>`;
+    const rows = t.constraints.map((c) => `<tr><td><span class="swatch" style="background:${fieldColour(c.field)}"></span><b>${esc(c.words)}</b></td>
+      <td>${esc(c.label)} ${c.vague ? '<span class="badge vague">vague: a guess</span>' : ""} ${c.keep ? '<span class="badge vector">also kept as text</span>' : ""}</td><td class="muted small">${esc(c.rule)}</td></tr>`).join("")
+      + (t.sort ? `<tr><td><span class="swatch" style="background:var(--f-sort)"></span><b>${esc(t.sort.words)}</b></td><td>order: ${esc(t.sort.rule)}</td><td class="muted small">a superlative decides the order, not which products qualify</td></tr>` : "");
+    const words = t.words.map((w) => `<span class="word ${w.kept && t.semantic ? "kept" : "dropped"}">${esc(w.word)}</span>`).join("");
+    return `<h2>Intent parsing: requirements on one side, meaning on the other</h2>
+      <p class="why">Rules, not a model, read the prompt. The vocabulary comes from the catalog itself (its categories, colours, materials, fits, seasons, collections), plus hand-written synonyms for the words shoppers use instead: "jumper" is Knitwear, "blue" covers navy, sky, indigo and others. Prices and sizes are read with patterns. "not", "no" and "without" just before a value turn it into an exclusion. In a production system an LLM often does this step and returns the same kind of structure.</p>
+      ${saidHtml(t)}
+      ${rows ? `<table><tr><th>words</th><th>became</th><th>how they were read</th></tr>${rows}</table>` : '<div class="verdict">No requirement found: nothing in the prompt matches a field of the catalog.</div>'}
+      <h3>Left for vector search</h3>
+      ${t.words.length ? `<div class="words">${words}</div>` : ""}
+      <p class="muted">${t.semantic ? `Vector search gets <b>"${esc(t.semantic)}"</b>. Function words such as "for a" stay, because embedding models are trained on natural sentences; only words left dangling by a removed requirement are dropped.` : "Nothing meaningful is left, so vector search will not run and the SQL order is kept."}
+      ${t.constraints.some((c) => c.vague) ? '<br><b>Vague words</b> ("cheap", "warm", "around") have no exact meaning, so a threshold was guessed. A hard filter built on a guess can throw out a product the shopper would have liked: that is the price of filtering.' : ""}</p>`;
+  },
+  sql(t) {
+    const sql = t.sql;
+    if (!sql.ran) return `<h2>SQL filter</h2>${notRun("The SQL query", "There was nothing to search for.")}`;
+    if (!t.options.filters) return `<h2>SQL filter</h2>${notRun("Filtering", "SQL filters are switched off: every product is a candidate.")}`;
+    const many = sql.attempts.length > 1;
+    const attempts = sql.attempts.map((a, i) => `<div class="attempt ${a.count ? "found" : "empty"}">
+      <div>${i === 0 ? "<b>Query</b>" : `<b>Retry ${i}:</b> ${esc(a.note)}`}
+        <span class="badge ${a.count ? "ok" : "no"}" style="margin-left:.4rem">${a.count} of ${t.catalog_size} products</span>
+        ${many && a.accepted ? '<span class="badge both">used</span>' : ""}</div>
+      <pre class="sql" style="margin-top:.4rem">${highlightSql(a.sql)}</pre></div>`).join("");
+    const rows = sql.rows.map((r) => `<tr><td class="mono small">${esc(r.id)}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${euro(r.price)}</td></tr>`).join("");
+    const relaxed = sql.dropped.length ? `<div class="verdict warn"><b>No product met every requirement.</b> Requirements were given up one group at a time, guesses from vague words first and the kind of product last, until something matched. Then each one was tried again, and kept if products still matched. Not applied in the end: ${sql.dropped.map((c) => `<b>${esc(c.label)}</b>`).join(", ")}. The augmented prompt says so, so the answer can tell the shopper.</div>` : "";
+    const empty = !sql.rows.length ? `<div class="verdict no">No product meets every requirement${t.options.relax ? "" : ", and relaxing is switched off"}. The prompt is passed on unchanged.</div>` : "";
+    return `<h2>SQL filter: which products are allowed</h2>
+      <p class="why">Each requirement becomes one condition of a WHERE clause. Two values of the same kind ("navy or black") mean either one. Colour, size and stock sit together in <b>one</b> EXISTS over the variants table, so they must hold for the same item: a navy shirt that is out of stock in M does not pass just because some other size is in stock. Values are passed as parameters, never pasted into the SQL text (the query below shows them written in for reading).</p>
+      ${!t.constraints.length ? '<div class="verdict">No requirement was found, so the query has no WHERE clause and every product passes.</div>' : ""}
+      ${attempts}${relaxed}${empty}
+      ${rows ? `<h3>Products that pass</h3><table><tr><th>id</th><th>name</th><th>category</th><th>price</th></tr>${rows}</table>` : ""}`;
+  },
+  embed(t) {
+    const v = t.vector;
+    if (!v.ran) return `<h2>Embedding</h2>${notRun("The embedding", t.options.vector ? "No meaningful words were left after the requirements were taken out." : "Vector search is switched off.")}`;
+    const lo = Math.min(...v.vector), hi = Math.max(...v.vector), top = Math.max(Math.abs(lo), Math.abs(hi));
+    const cells = v.vector.map((x) => {
+      const a = Math.min(1, Math.abs(x) / top);
+      return `<div title="${x}" style="background:${x >= 0 ? `rgba(29,78,216,${0.08 + 0.92 * a})` : `rgba(220,38,38,${0.08 + 0.92 * a})`}"></div>`;
+    }).join("");
+    return `<h2>Embedding: the leftover text as ${t.settings.dimensions} numbers</h2>
+      <p class="why">The embedding model <code>${esc(t.settings.embedding_model)}</code> turns the text into a vector that stands for its meaning. Texts about similar things get vectors that point in similar directions, whatever words they use. Every product description was embedded the same way when the page started.</p>
+      <div class="two">
+        <div><h3>Text that is embedded</h3><div class="prompt">${v.prefix ? `<span class="muted" title="This model family expects search queries to carry this prefix">${esc(v.prefix)}</span>` : ""}<span class="question">${esc(v.text)}</span></div>
+          <p class="muted small">${v.prefix ? "The grey prefix is added because this model was trained to tell a search query from the text being searched." : ""}</p></div>
+        <div><h3>…and what a product looks like to the model</h3><div class="prompt">${esc(v.document)}</div>
+          <p class="muted small">Name, category and description only. Price, colours and sizes are left out on purpose: SQL handles them exactly, and numbers in an embedding are fuzzy.</p></div>
+      </div>
+      <h3>The vector <span class="muted small">(blue = positive, red = negative, darker = larger)</span></h3>
+      <div class="strip">${cells}</div>
+      <p class="muted small mono">[${v.vector.slice(0, 8).map((x) => fmt(x, 3)).join(", ")}, … ${t.settings.dimensions - 8} more]</p>`;
+  },
+  vector(t) {
+    const v = t.vector;
+    if (!v.ran) return `<h2>Vector search</h2>${notRun("Vector search", t.options.vector ? "No meaningful words were left after the requirements were taken out." : "It is switched off.")}`;
+    const filtering = t.options.filters && t.constraints.length;
+    const lo = Math.min(...v.scores.map((s) => s.similarity), v.min_similarity) - 0.05, hi = Math.max(...v.scores.map((s) => s.similarity), v.cut_applies ? v.min_similarity + 0.03 : 0);
+    const pos = (x) => 100 * (x - lo) / ((hi - lo) || 1);
+    const rows = v.scores.map((s) => {
+      const out = filtering && !s.passed, cut = v.cut_applies && s.similarity < v.min_similarity;
+      return `<div class="sim ${out ? "out" : filtering ? "" : "vec"} ${cut ? "cut" : ""}"><div class="name">${esc(s.name)} <span class="muted small">${euro(s.price)}</span></div>
+        <div class="track"><div class="fill" style="width:${Math.max(1, pos(s.similarity))}%"></div>${v.cut_applies ? `<div class="cutline" style="left:${pos(v.min_similarity)}%"></div>` : ""}</div>
+        <div class="val small"><span class="mono">${fmt(s.similarity, 3)}</span>${out ? " filtered" : ""}</div></div>`;
+    }).join("");
+    return `<h2>Vector search: how well each product fits the meaning</h2>
+      <p class="why">Cosine similarity between the prompt's vector and each product's vector (1 = same direction). With 20 products every one can be scored; a large catalog would use an approximate index instead. Vector search always returns a ranking, relevant or not: on its own it cannot say "none of these".
+      ${filtering ? "Products the SQL query rejected are greyed out: their score does not matter, they are not allowed." : ""}
+      ${v.cut_applies ? `With no requirement at all, nothing says the prompt is about products, so a product must reach a similarity of ${v.min_similarity} (red line) to be offered.` : ""}</p>
+      <div class="two"><div>${productMap(t)}</div><div>${rows}</div></div>`;
+  },
+  combine(t) {
+    const c = t.combine;
+    const k = t.settings.top_k;
+    const rows = c.ranked.map((r, i) => `<tr class="${r.final_rank ? "" : "out"}"><td>${i + 1}</td><td>${esc(r.name)}</td><td>${euro(r.price)}</td>
+      <td class="mono">${r.similarity === null ? "–" : fmt(r.similarity, 3)}</td>
+      <td>${r.final_rank ? `<span class="badge ok">kept as #${r.final_rank}</span>` : r.below_cut ? '<span class="badge no">below the cut-off</span>' : `<span class="badge">beyond top ${k}</span>`}</td></tr>`).join("");
+    const picks = c.picks.map((p) => `<div class="pick"><div class="rank">#${p.rank}</div><div><b>${esc(p.name)}</b> <span class="muted">${esc(p.category)} · ${euro(p.price)}</span>
+      <span class="badge ${p.origin}">${p.origin === "both" ? "SQL + vector" : p.origin === "sql" ? "SQL only" : "vector only"}</span>
+      ${p.variants.length ? `<div class="small muted">matching items: ${p.variants.map((v) => `${esc(v.color)} ${esc(v.size)} (${v.stock} in stock)`).join(", ")}</div>` : ""}</div></div>`).join("");
+    return `<h2>Combine: the allowed set, in order of fit</h2>
+      <p class="why">SQL said which products are allowed; vector search said how well each one fits. Combining them is simple: keep the allowed ones and sort them by similarity, unless a superlative ("cheapest", "warmest") asks for a different order. The best ${k} go into the prompt.</p>
+      <div class="verdict ${c.picks.length ? "ok" : "no"}">${esc(c.how)}</div>
+      ${rows ? `<div class="two"><div><h3>Candidates</h3><table><tr><th></th><th>product</th><th>price</th><th>similarity</th><th></th></tr>${rows}</table></div><div><h3>Kept</h3>${picks || '<p class="muted">Nothing.</p>'}</div></div>` : ""}`;
+  },
+  output(t) {
+    const out = t.parts.map((p) => `<span class="${p.kind} ${p.origin ? "o-" + p.origin : ""}">${esc(p.text)}</span>`).join("");
+    const legend = t.changed ? `<div class="legend"><span><i style="background:#e5e7eb"></i>instruction</span><span><i style="background:var(--sql)"></i>requirements read by the rules</span><span><i style="background:var(--both)"></i>product found by SQL + vector</span><span><i style="background:var(--sql);opacity:.6"></i>SQL only</span><span><i style="background:var(--vector)"></i>vector only</span><span><i style="background:var(--mark)"></i>the original prompt</span></div>` : "";
+    const laps = Object.entries(t.timings), total = laps.reduce((a, [, v]) => a + v, 0), top = Math.max(...laps.map(([, v]) => v), 1e-9);
+    const name = { intent: "intent parsing", sql: "SQL", embed: "embedding the prompt", vector: "similarity", combine: "combine", assembly: "prompt assembly" };
+    const time = laps.map(([lap, v]) => `<div class="rr"><div>${name[lap] || lap}</div><div class="track"><div class="fill" style="width:${Math.max(0.5, 100 * v / top)}%"></div></div><div class="small"><span class="mono">${ms(v)}</span> ${Math.round(100 * v / (total || 1))}%</div></div>`).join("");
+    return `<h2>The augmented prompt</h2>
+      <p class="why">${t.changed ? "The shopper's words are unchanged. They now arrive with the products that qualify, the requirements as the rules understood them (so the answer can correct a misreading), and an instruction to recommend only from the list. This is what would be sent to the LLM." : "Nothing was attached, so the LLM would receive the prompt exactly as the shopper typed it."}</p>
+      <div class="two"><div><h3>What the shopper typed</h3><div class="prompt"><span class="question">${esc(t.query)}</span></div></div>
+      <div><h3>What the LLM would receive</h3>${legend}<div class="prompt">${out}</div></div></div>
+      <h3>Where the time went <span class="muted">(${ms(total)} in total)</span></h3>
+      <p class="muted">Embedding the prompt is the only step that runs a neural network, and it takes nearly all the time. The rules and the SQL query cost almost nothing.</p>${time}`;
+  },
+};
+</script>
+</body>
+</html>
