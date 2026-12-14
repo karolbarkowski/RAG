@@ -1,0 +1,75 @@
+0. Problem.
+LLM nie ma pojęcia o dokumentach firmy.
+Chcemy opracować ogólną strategię czyli jakie kroki przykładowo przejść, żeby stworzyć RAG w firmie.
+
+Mamy trzy opcje, żeby sobie z tym poradzić:
+ - RAG
+ - Fine Tuning
+ - MCP
+Różnice omówimy na końcu. Skupimy się na RAG.
+
+Co nie działa - wrzucenie całej dokumentacji do context'u albo podpięcie wszystkiego jako bazy wiedzy do projektu.
+Co trzeba zrobić - najpierw wyszukać te dokumenty i te ich części, które mają znaczenie dla zadanego prompta.
+
+
+
+
+1. Zaczynamy "od dołu" - skoro w firmie istnieją różne pliki w różnych formatach to dla każdego z nich trzeba zdefiniować "loader", czyli coś co załaduje zawartość pliku do pamięci.
+Wynik - standardowy format dokumentu, który możemy obrabiać dalej z poziomu kodu.
+
+Problemy do rozwiązania:
+- Które dokumenty w firmie są ważne, a które można pominąć
+- Jak radzić sobie z kolejnymi wersjami tych samych dokumentów
+- Jak reagować na zmiany i nowe pliki, np. nowe pdf'y z fakturami albo nowe produkty w bazie
+- Jak czytać niestandardowe formaty, np. PDF z dużą ilością grafik i tabel.
+- Co z wersjami językowymi i jak język dokumentów wpływa na wybór paczek i modeli ML do parsowania
+
+
+
+
+2. Mamy dokumenty w pamięci, trzeba je teraz podzielić na "chunks".
+Strategię trzeba dobrać do typu dokumentu, może nawet do jego zawartości. Nie ma jednego, dobrego rozwiązania. Trzeba dostosować się do tego
+co mamy w dokumentach.
+
+Problemy do rozwiązania
+- wybór strategii - record, fixed, sentence, recursive (inna?)
+- wielkość overlap
+- czego nie wolno kopiopwać do "chunk" - dane wrażliwe (nie możemy ich zaindeksować)
+- ewaluacja
+- upewnić się, że nie zgubiliśmy informacji, np. do każdego review z reviews.csv jest dodany nagłówek z produktem, którego review dotyczy
+- wersje językowe
+
+
+
+
+3. Szukamy przez BM25 (SPARSE)
+Tokenizacja -> szukanie po indeksie.
+Daje "score" dla każdego chunk'a. Punktuje bardziej słowa, które występują rzadziej. Krótkie chunki są warte więcej niż długie, gdzie słowo kluczowe pojawia się wiele razy (normalizacja wystąpień).
+Nadaje się do szukania po słowach kluczowych i ich wariacjach (tokenizacja może np. uciąć końcówki i nadal znaleźć słowo).
+Nie nadaje się - do szukania znaczeniowego, np. "something warm" nie zwróci ciepłych ciuchów bo nie zna znaczenia "warm".
+
+
+
+
+4. Szukamy wektorowo (DENSE)
+
+Problemy do rozwiązania
+- dobór biblioteki do embedding'ów
+- kiedy aktualizować indeksy
+- jak walidować wyniki (szukanie wektorowe zawsze zwróci wyniki, nieważne jak daleko w przestrzeni się znajdą)
+
+
+
+
+5. Łączymy wyniki przez "Rank Fusion" (CHEAP AND WIDE).
+BM25 i wektory mają mocne i słabe strony. Chcemy mieć najlepsze z obu.
+
+Problemy do rozwiązania
+- dobór algorytmu rank Fusion
+
+
+
+6. Odpalamy Reranker (EXPENSIVE AND NARROW)
+Reranker bierze najlepsze 20 wyników z poprzedniego kroku i czyta każdy chunk razem z wejściowym promptem i nadaje każdemu dopasowaniu wynik.
+To ten krok odrzuca chunki, które nie pasują do zadanego pytania.
+
