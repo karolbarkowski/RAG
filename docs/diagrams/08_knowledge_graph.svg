@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Knowledge graph: answers spread over several records</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“Which products use fabric from Norway?”  No single chunk of text contains the answer.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Text search finds passages. A graph follows relations: country → supplier → product.</text>
+<path d="M606.0,470.0 L306.0,470.0" fill="none" stroke="#b91c1c" stroke-width="5"/>
+<polygon points="294.0,470.0 308.6,476.5 308.6,463.5" fill="#b91c1c"/>
+<text x="450.0" y="446.0" font-size="20" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">located in</text>
+<path d="M1186.9492049085084,337.9777781255325 L684.7157815943712,459.20653547722077" fill="none" stroke="#b91c1c" stroke-width="5"/>
+<polygon points="673.1,462.0 688.8,464.9 685.7,452.3" fill="#b91c1c"/>
+<text x="922.960784006883" y="376.8375337428014" font-size="20" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">supplied by</text>
+<path d="M1186.9492049085084,602.0222218744675 L684.7157815943712,480.79346452277923" fill="none" stroke="#b91c1c" stroke-width="5"/>
+<polygon points="673.1,478.0 685.7,487.7 688.8,475.1" fill="#b91c1c"/>
+<text x="937.039215993117" y="516.8375337428014" font-size="20" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">supplied by</text>
+<path d="M640.0,436.0 L640.0,296.0" fill="none" stroke="#cfcabf" stroke-width="2.5"/>
+<polygon points="640.0,284.0 633.5,298.6 646.5,298.6" fill="#cfcabf"/>
+<text x="658.0" y="404.0" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">certified</text>
+<path d="M640.0,504.0 L640.0,644.0" fill="none" stroke="#cfcabf" stroke-width="2.5"/>
+<polygon points="640.0,656.0 646.5,641.4 633.5,641.4" fill="#cfcabf"/>
+<text x="658.0" y="602.0" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">specialises in</text>
+<circle cx="260" cy="470" r="30" fill="#b91c1c" stroke="#ffffff" stroke-width="4"/>
+<text x="260" y="536" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Norway</text>
+<text x="260" y="562" font-size="18" text-anchor="middle" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">country</text>
+<circle cx="640" cy="470" r="30" fill="#b45309" stroke="#ffffff" stroke-width="4"/>
+<text x="640" y="536" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Nordvik Tekstil</text>
+<text x="640" y="562" font-size="18" text-anchor="middle" font-weight="600" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">supplier</text>
+<circle cx="1220" cy="330" r="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="4"/>
+<text x="1220" y="396" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Stormline Rain Shell</text>
+<text x="1220" y="422" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">product</text>
+<circle cx="1220" cy="610" r="30" fill="#1d4ed8" stroke="#ffffff" stroke-width="4"/>
+<text x="1220" y="676" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Tundra Insulated Parka</text>
+<text x="1220" y="702" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">product</text>
+<circle cx="640" cy="250" r="30" fill="#7c3aed" stroke="#ffffff" stroke-width="4"/>
+<text x="640" y="316" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Global Recycled Standard</text>
+<text x="640" y="342" font-size="18" text-anchor="middle" font-weight="600" fill="#7c3aed" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">certification</text>
+<circle cx="640" cy="690" r="30" fill="#15803d" stroke="#ffffff" stroke-width="4"/>
+<text x="640" y="756" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">recycled polyester</text>
+<text x="640" y="782" font-size="18" text-anchor="middle" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">material</text>
+<rect x="70" y="170" width="420" height="150" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="92" y="208.0" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1  The prompt names: Norway</text>
+<text x="92" y="243.2" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">2  Start at that node</text>
+<text x="92" y="278.4" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">3  Walk the relations (red)</text>
+<line x1="1410" y1="330" x2="1410" y2="610" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+<path d="M1410,330 L1274.0,330.0" fill="none" stroke="#b91c1c" stroke-width="3"/>
+<polygon points="1262.0,330.0 1276.6,336.5 1276.6,323.5" fill="#b91c1c"/>
+<path d="M1410,610 L1274.0,610.0" fill="none" stroke="#b91c1c" stroke-width="3"/>
+<polygon points="1262.0,610.0 1276.6,616.5 1276.6,603.5" fill="#b91c1c"/>
+<text x="1428" y="478" font-size="24" text-anchor="start" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">the answer</text>
+</svg>

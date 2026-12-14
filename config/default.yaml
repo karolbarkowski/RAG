@@ -1,0 +1,91 @@
+paths:
+  data: data/raw
+  index: data/index
+
+retrieval:
+  top_k: 5          # chunks kept after fusion
+  candidates: 20    # chunks fetched from each retriever before fusion
+  rrf_k: 60         # Reciprocal Rank Fusion constant; higher flattens rank differences
+
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  # This model family expects search queries (not documents) to carry this prefix.
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  # Vector hits with cosine similarity below this are discarded.
+  min_similarity: 0.0
+
+# Stage 1: decide whether the prompt needs retrieval at all.
+gate:
+  enabled: true
+  examples: config/gate_examples.yaml
+  # Skip retrieval only if the "skip" examples beat the "retrieve" examples by
+  # more than this. Higher = more cautious about skipping.
+  margin: 0.05
+
+# Stage 3: re-score the fused candidates with a cross-encoder.
+rerank:
+  enabled: true
+  # Chosen by comparing models with `ragdemo eval`. The 6-layer variant
+  # (cross-encoder/ms-marco-MiniLM-L-6-v2) is about three times faster and
+  # separates relevant from irrelevant chunks less cleanly.
+  model: cross-encoder/ms-marco-MiniLM-L-12-v2
+  candidates: 20     # fused chunks passed to the reranker
+  # Chunks scoring below this are not relevant and are dropped. Scores from
+  # this model run from about -11.3 (unrelated) to +7 (direct answer), and the
+  # cut-off belongs to the model: change one and the other has to be re-tuned.
+  min_score: -10.0
+
+# Who is asking. "staff" may be shown every file. Any other audience is not
+# shown the restricted files: text search skips their chunks and the SQL
+# templates that read those tables are switched off. A real system would
+# default to the audience with the fewest rights; this demo defaults to staff
+# so that every example works. Override per run: ragdemo ask --audience public
+access:
+  audience: staff
+  restricted:
+    - csv/customers.csv
+    - csv/orders.csv
+
+# Chunks containing instructions aimed at the model ("ignore the previous
+# instructions ...") are kept out of the prompt. See ragdemo/guard.py.
+guard:
+  enabled: true
+
+# A chunk is dropped when this share of its words is already in the context
+# (in a fact, or in a chunk ranked above it). See ragdemo/diversity.py.
+diversity:
+  enabled: true
+  threshold: 0.8
+
+# Retrieved chunks are added in rank order until this many words are used.
+context:
+  max_words: 600
+
+# Each chunk gets a first line saying where it comes from: the document title
+# and section for text, file and page for PDF, the product or supplier name
+# behind an id for CSV rows. See ragdemo/chunking/headers.py.
+headers:
+  enabled: true
+
+# Chunking is chosen per source format. Sizes are in whitespace-separated words.
+# Any strategy registered in ragdemo.chunking can be used here; parameters are
+# passed straight to its constructor.
+chunking:
+  default:
+    strategy: recursive
+    size: 200
+    overlap: 30
+  by_format:
+    text:
+      strategy: recursive
+      size: 200
+      overlap: 30
+    pdf:
+      strategy: sentence
+      size: 180
+      overlap_sentences: 1
+    # One CSV row / one JSON object is already a natural unit.
+    csv:
+      strategy: record
+    json:
+      strategy: record

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Router and gate: decisions before any search</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Router: which retrievers does this prompt need?   Gate: does it need retrieval at all?</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Both decisions are made without an LLM: a dictionary of names, and nearest example prompts.</text>
+<text x="835.0" y="228" font-size="25" text-anchor="middle" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Gate</text>
+<text x="985.0" y="228" font-size="25" text-anchor="middle" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">BM25</text>
+<text x="1135.0" y="228" font-size="25" text-anchor="middle" font-weight="700" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Vector</text>
+<text x="1285.0" y="228" font-size="25" text-anchor="middle" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Graph</text>
+<text x="1435.0" y="228" font-size="25" text-anchor="middle" font-weight="700" fill="#be185d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">SQL</text>
+<rect x="70" y="250" width="1460" height="80" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="94" y="286" font-size="23" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“hello, how are you?”</text>
+<text x="94" y="314" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">small talk</text>
+<rect x="773.0" y="270" width="124" height="40" rx="20" fill="#fbeeee" stroke="#b91c1c" stroke-width="2"/>
+<text x="835.0" y="297" font-size="19" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">skip</text>
+<text x="985.0" y="298" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<text x="1135.0" y="298" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<text x="1285.0" y="298" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<text x="1435.0" y="298" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<rect x="70" y="342" width="1460" height="80" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="94" y="378" font-size="23" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“how long do I have to return an item?”</text>
+<text x="94" y="406" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">a policy question</text>
+<rect x="773.0" y="362" width="124" height="40" rx="20" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="835.0" y="389" font-size="19" text-anchor="middle" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">retrieve</text>
+<circle cx="985.0" cy="382" r="17" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+<text x="985.0" y="390" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1135.0" cy="382" r="17" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+<text x="1135.0" y="390" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<text x="1285.0" y="390" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<text x="1435.0" y="390" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<rect x="70" y="434" width="1460" height="80" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="94" y="470" font-size="23" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“which products use fabric from Norway?”</text>
+<text x="94" y="498" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">names a country</text>
+<rect x="773.0" y="454" width="124" height="40" rx="20" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="835.0" y="481" font-size="19" text-anchor="middle" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">retrieve</text>
+<circle cx="985.0" cy="474" r="17" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+<text x="985.0" y="482" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1135.0" cy="474" r="17" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+<text x="1135.0" y="482" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1285.0" cy="474" r="17" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+<text x="1285.0" y="482" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<text x="1435.0" y="482" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<rect x="70" y="526" width="1460" height="80" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="94" y="562" font-size="23" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“how many TS-1042 are in stock?”</text>
+<text x="94" y="590" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">names a product, asks a count</text>
+<rect x="773.0" y="546" width="124" height="40" rx="20" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="835.0" y="573" font-size="19" text-anchor="middle" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">retrieve</text>
+<circle cx="985.0" cy="566" r="17" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+<text x="985.0" y="574" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1135.0" cy="566" r="17" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+<text x="1135.0" y="574" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1285.0" cy="566" r="17" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+<text x="1285.0" y="574" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1435.0" cy="566" r="17" fill="#be185d" stroke="#ffffff" stroke-width="2"/>
+<text x="1435.0" y="574" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<rect x="70" y="618" width="1460" height="80" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="94" y="654" font-size="23" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“thanks for the Tundra parka!”</text>
+<text x="94" y="682" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">small talk that names a product</text>
+<rect x="773.0" y="638" width="124" height="40" rx="20" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="835.0" y="665" font-size="19" text-anchor="middle" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">overruled</text>
+<circle cx="985.0" cy="658" r="17" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+<text x="985.0" y="666" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1135.0" cy="658" r="17" fill="#1d4ed8" stroke="#ffffff" stroke-width="2"/>
+<text x="1135.0" y="666" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<circle cx="1285.0" cy="658" r="17" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+<text x="1285.0" y="666" font-size="22" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓</text>
+<text x="1435.0" y="666" font-size="26" text-anchor="middle" font-weight="400" fill="#cfcabf" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">–</text>
+<text x="94" y="746" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Router rule: text search always runs; the graph needs a named entity; SQL needs a matching template.</text>
+<text x="94" y="778" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Gate rule: skip only when “no retrieval” examples are clearly closer. A named entity overrules a skip.</text>
+</svg>

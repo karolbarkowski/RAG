@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Built indexes are derived from data/raw and config; rebuild instead of committing.
+data/index/

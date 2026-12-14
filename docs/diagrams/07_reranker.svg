@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The reranker: cheap and wide, then careful and narrow</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The retrievers judge prompt and chunk separately. A cross-encoder reads them together.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Two stages: fast search over everything, slow judgment over the best 20.</text>
+<rect x="70" y="170" width="700" height="300" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="96" y="212" font-size="26" text-anchor="start" font-weight="700" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Retrievers: compared separately</text>
+<rect x="100" y="240" width="190" height="58" rx="12" fill="#eef1f5" stroke="#1f3a5f" stroke-width="2"/>
+<text x="195.0" y="276.7" font-size="22" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">prompt</text>
+<rect x="100" y="380" width="190" height="58" rx="12" fill="#eef1f5" stroke="#1f3a5f" stroke-width="2"/>
+<text x="195.0" y="416.7" font-size="22" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk</text>
+<rect x="340" y="240" width="150" height="58" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="415.0" y="276.7" font-size="22" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">encode</text>
+<rect x="340" y="380" width="150" height="58" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="415.0" y="416.7" font-size="22" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">encode</text>
+<rect x="560" y="310" width="180" height="58" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="650.0" y="346.7" font-size="22" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">compare</text>
+<path d="M290,269.0 L328.0,269.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="340.0,269.0 325.4,262.5 325.4,275.5" fill="#6b675f"/>
+<path d="M290,409.0 L328.0,409.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="340.0,409.0 325.4,402.5 325.4,415.5" fill="#6b675f"/>
+<path d="M490,269.0 C525.0,269.0 525.0,339.0 548,339.0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<polygon points="560.0,339.0 545.4,332.5 545.4,345.5" fill="#1d4ed8"/>
+<path d="M490,409.0 C525.0,409.0 525.0,339.0 548,339.0" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<polygon points="560.0,339.0 545.4,332.5 545.4,345.5" fill="#1d4ed8"/>
+<text x="96" y="330" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">fast: chunks are encoded</text>
+<text x="96" y="354" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">once, ahead of time</text>
+<rect x="830" y="170" width="700" height="300" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="856" y="212" font-size="26" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Cross-encoder: read together</text>
+<rect x="860" y="300" width="250" height="80" rx="12" fill="#eef1f5" stroke="#1f3a5f" stroke-width="2"/>
+<text x="985.0" y="348.05" font-size="23" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">prompt + chunk</text>
+<rect x="1160" y="300" width="150" height="80" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="1235.0" y="348.05" font-size="23" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">model</text>
+<path d="M1110,340.0 L1148.0,340.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="1160.0,340.0 1145.4,333.5 1145.4,346.5" fill="#6b675f"/>
+<path d="M1310,340.0 L1368.0,340.0" fill="none" stroke="#6d28d9" stroke-width="3"/>
+<polygon points="1380.0,340.0 1365.4,333.5 1365.4,346.5" fill="#6d28d9"/>
+<text x="1392" y="334" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">one</text>
+<text x="1392" y="362" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">score</text>
+<text x="856" y="430" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">accurate, and slow: one model run per pair</text>
+<text x="70" y="536" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The funnel for one prompt</text>
+<rect x="70" y="588.4" width="260" height="143.2" rx="12" fill="#f1efea" stroke="#6b675f" stroke-width="2"/>
+<text x="200.0" y="656" font-size="30" text-anchor="middle" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">400 chunks</text>
+<text x="200.0" y="686" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">the whole corpus</text>
+<path d="M342,660 L416.0,660.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="428.0,660.0 413.4,653.5 413.4,666.5" fill="#6b675f"/>
+<text x="385.0" y="650.0" font-size="18" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">search</text>
+<rect x="440" y="593.2" width="230" height="133.60000000000002" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="555.0" y="656" font-size="30" text-anchor="middle" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">20 + 20</text>
+<text x="555.0" y="686" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">from BM25 and vector</text>
+<path d="M682,660 L756.0,660.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="768.0,660.0 753.4,653.5 753.4,666.5" fill="#6b675f"/>
+<text x="725.0" y="650.0" font-size="18" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">fuse</text>
+<rect x="780" y="599.6" width="190" height="120.80000000000001" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="875.0" y="656" font-size="30" text-anchor="middle" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">20</text>
+<text x="875.0" y="686" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">best after fusion</text>
+<path d="M982,660 L1056.0,660.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="1068.0,660.0 1053.4,653.5 1053.4,666.5" fill="#6b675f"/>
+<text x="1025.0" y="650.0" font-size="18" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">rerank</text>
+<rect x="1080" y="602.8" width="170" height="114.4" rx="12" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="1165.0" y="656" font-size="30" text-anchor="middle" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">≤ 5</text>
+<text x="1165.0" y="686" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">above the cut-off</text>
+<text x="1290" y="626.0" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Scores are comparable</text>
+<text x="1290" y="653.6" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">between prompts, so a</text>
+<text x="1290" y="681.2" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">fixed cut-off can reject</text>
+<text x="1290" y="708.8" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">irrelevant chunks.</text>
+</svg>

@@ -1,0 +1,154 @@
+sku,product_id,color,size,stock,warehouse,reorder_level
+TS-1042-WHI-XS,TS-1042,white,XS,32,Rotterdam,5
+TS-1042-WHI-S,TS-1042,white,S,10,Rotterdam,15
+TS-1042-WHI-M,TS-1042,white,M,5,Porto,10
+TS-1042-WHI-L,TS-1042,white,L,30,Porto,15
+TS-1042-WHI-XL,TS-1042,white,XL,1,Rotterdam,15
+TS-1042-NAV-XS,TS-1042,navy,XS,49,Porto,15
+TS-1042-NAV-S,TS-1042,navy,S,19,Porto,5
+TS-1042-NAV-M,TS-1042,navy,M,47,Porto,15
+TS-1042-NAV-L,TS-1042,navy,L,33,Rotterdam,15
+TS-1042-NAV-XL,TS-1042,navy,XL,41,Rotterdam,5
+TS-1042-MOS-S,TS-1042,moss,S,11,Rotterdam,15
+TS-1042-MOS-M,TS-1042,moss,M,2,Rotterdam,10
+TS-1042-MOS-L,TS-1042,moss,L,54,Porto,5
+TS-1043-ECR-XS,TS-1043,ecru navy,XS,0,Rotterdam,5
+TS-1043-ECR-S,TS-1043,ecru navy,S,53,Rotterdam,15
+TS-1043-ECR-M,TS-1043,ecru navy,M,9,Porto,15
+TS-1043-ECR-L,TS-1043,ecru navy,L,34,Porto,5
+TS-1043-ECR-XL,TS-1043,ecru navy,XL,49,Rotterdam,15
+TS-1043-ECR-S,TS-1043,ecru red,S,43,Porto,10
+TS-1043-ECR-M,TS-1043,ecru red,M,29,Rotterdam,5
+TS-1043-ECR-L,TS-1043,ecru red,L,22,Rotterdam,15
+SH-2010-SAN-S,SH-2010,sand,S,38,Rotterdam,5
+SH-2010-SAN-M,SH-2010,sand,M,0,Rotterdam,5
+SH-2010-SAN-L,SH-2010,sand,L,0,Rotterdam,10
+SH-2010-SAN-XL,SH-2010,sand,XL,0,Rotterdam,10
+SH-2010-SKY-S,SH-2010,sky,S,14,Rotterdam,15
+SH-2010-SKY-M,SH-2010,sky,M,37,Porto,5
+SH-2010-SKY-L,SH-2010,sky,L,52,Porto,5
+SH-2010-SKY-XL,SH-2010,sky,XL,43,Porto,10
+SH-2010-WHI-S,SH-2010,white,S,30,Rotterdam,15
+SH-2010-WHI-M,SH-2010,white,M,42,Rotterdam,5
+SH-2010-WHI-L,SH-2010,white,L,22,Rotterdam,5
+SH-2015-WHI-S,SH-2015,white,S,35,Porto,5
+SH-2015-WHI-M,SH-2015,white,M,18,Porto,5
+SH-2015-WHI-L,SH-2015,white,L,5,Porto,15
+SH-2015-WHI-XL,SH-2015,white,XL,42,Rotterdam,5
+SH-2015-LIG-S,SH-2015,light blue,S,55,Rotterdam,5
+SH-2015-LIG-M,SH-2015,light blue,M,31,Rotterdam,10
+SH-2015-LIG-L,SH-2015,light blue,L,11,Porto,5
+SH-2015-LIG-XL,SH-2015,light blue,XL,17,Porto,10
+KN-3001-CHA-S,KN-3001,charcoal,S,47,Porto,5
+KN-3001-CHA-M,KN-3001,charcoal,M,14,Rotterdam,15
+KN-3001-CHA-L,KN-3001,charcoal,L,4,Porto,5
+KN-3001-CHA-XL,KN-3001,charcoal,XL,0,Porto,15
+KN-3001-OAT-S,KN-3001,oat,S,34,Rotterdam,5
+KN-3001-OAT-M,KN-3001,oat,M,6,Rotterdam,5
+KN-3001-OAT-L,KN-3001,oat,L,44,Rotterdam,10
+KN-3001-OAT-XL,KN-3001,oat,XL,57,Rotterdam,15
+KN-3001-FOR-M,KN-3001,forest,M,40,Rotterdam,10
+KN-3001-FOR-L,KN-3001,forest,L,37,Porto,10
+KN-3005-BLA-XS,KN-3005,black,XS,46,Porto,5
+KN-3005-BLA-S,KN-3005,black,S,9,Porto,10
+KN-3005-BLA-M,KN-3005,black,M,49,Rotterdam,5
+KN-3005-BLA-L,KN-3005,black,L,37,Rotterdam,5
+KN-3005-BLA-XL,KN-3005,black,XL,33,Porto,5
+KN-3005-SLA-S,KN-3005,slate,S,57,Rotterdam,5
+KN-3005-SLA-M,KN-3005,slate,M,11,Porto,15
+KN-3005-SLA-L,KN-3005,slate,L,40,Rotterdam,15
+KN-3020-OAT-S,KN-3020,oatmeal,S,20,Rotterdam,5
+KN-3020-OAT-M,KN-3020,oatmeal,M,57,Rotterdam,15
+KN-3020-OAT-L,KN-3020,oatmeal,L,18,Porto,15
+KN-3020-OAT-XL,KN-3020,oatmeal,XL,22,Rotterdam,15
+KN-3020-BOT-M,KN-3020,bottle green,M,17,Porto,10
+KN-3020-BOT-L,KN-3020,bottle green,L,55,Rotterdam,5
+KN-3020-BOT-XL,KN-3020,bottle green,XL,54,Porto,5
+JK-4001-STO-S,JK-4001,storm blue,S,0,Rotterdam,15
+JK-4001-STO-M,JK-4001,storm blue,M,11,Porto,15
+JK-4001-STO-L,JK-4001,storm blue,L,36,Rotterdam,5
+JK-4001-STO-XL,JK-4001,storm blue,XL,0,Rotterdam,15
+JK-4001-SIG-S,JK-4001,signal orange,S,0,Porto,15
+JK-4001-SIG-M,JK-4001,signal orange,M,28,Rotterdam,5
+JK-4001-SIG-L,JK-4001,signal orange,L,58,Rotterdam,10
+JK-4001-BLA-S,JK-4001,black,S,16,Rotterdam,10
+JK-4001-BLA-M,JK-4001,black,M,57,Porto,15
+JK-4001-BLA-L,JK-4001,black,L,60,Rotterdam,5
+JK-4001-BLA-XL,JK-4001,black,XL,52,Rotterdam,10
+JK-4005-MID-S,JK-4005,midnight,S,0,Porto,10
+JK-4005-MID-M,JK-4005,midnight,M,56,Rotterdam,10
+JK-4005-MID-L,JK-4005,midnight,L,45,Rotterdam,10
+JK-4005-MID-XL,JK-4005,midnight,XL,55,Porto,5
+JK-4005-OLI-M,JK-4005,olive,M,59,Porto,10
+JK-4005-OLI-L,JK-4005,olive,L,51,Rotterdam,5
+JK-4005-OLI-XL,JK-4005,olive,XL,0,Rotterdam,10
+JK-4010-GRA-S,JK-4010,graphite,S,56,Rotterdam,10
+JK-4010-GRA-M,JK-4010,graphite,M,33,Porto,15
+JK-4010-GRA-L,JK-4010,graphite,L,35,Porto,5
+JK-4010-GRA-XL,JK-4010,graphite,XL,17,Rotterdam,15
+JK-4010-RUS-S,JK-4010,rust,S,17,Rotterdam,5
+JK-4010-RUS-M,JK-4010,rust,M,23,Porto,10
+JK-4010-RUS-L,JK-4010,rust,L,33,Rotterdam,10
+JK-4020-IND-S,JK-4020,indigo,S,13,Porto,5
+JK-4020-IND-M,JK-4020,indigo,M,1,Rotterdam,10
+JK-4020-IND-L,JK-4020,indigo,L,43,Porto,15
+JK-4020-IND-XL,JK-4020,indigo,XL,55,Rotterdam,15
+JK-4020-WAS-S,JK-4020,washed black,S,33,Porto,15
+JK-4020-WAS-M,JK-4020,washed black,M,26,Porto,15
+JK-4020-WAS-L,JK-4020,washed black,L,27,Porto,15
+TR-5001-IND-28,TR-5001,indigo,28,12,Porto,10
+TR-5001-IND-30,TR-5001,indigo,30,1,Porto,10
+TR-5001-IND-32,TR-5001,indigo,32,51,Porto,10
+TR-5001-IND-34,TR-5001,indigo,34,44,Rotterdam,15
+TR-5001-IND-36,TR-5001,indigo,36,58,Rotterdam,15
+TR-5001-WAS-30,TR-5001,washed black,30,33,Porto,5
+TR-5001-WAS-32,TR-5001,washed black,32,49,Rotterdam,15
+TR-5001-WAS-34,TR-5001,washed black,34,52,Rotterdam,5
+TR-5005-GRA-28,TR-5005,graphite,28,0,Rotterdam,10
+TR-5005-GRA-30,TR-5005,graphite,30,50,Rotterdam,10
+TR-5005-GRA-32,TR-5005,graphite,32,41,Rotterdam,15
+TR-5005-GRA-34,TR-5005,graphite,34,32,Porto,5
+TR-5005-GRA-36,TR-5005,graphite,36,45,Rotterdam,5
+TR-5005-KHA-30,TR-5005,khaki,30,15,Rotterdam,15
+TR-5005-KHA-32,TR-5005,khaki,32,4,Rotterdam,5
+TR-5005-KHA-34,TR-5005,khaki,34,52,Porto,15
+TR-5010-SAN-28,TR-5010,sand,28,36,Porto,10
+TR-5010-SAN-30,TR-5010,sand,30,47,Porto,15
+TR-5010-SAN-32,TR-5010,sand,32,11,Porto,10
+TR-5010-SAN-34,TR-5010,sand,34,16,Porto,15
+TR-5010-SAN-36,TR-5010,sand,36,16,Porto,10
+TR-5010-NAV-30,TR-5010,navy,30,0,Porto,5
+TR-5010-NAV-32,TR-5010,navy,32,21,Rotterdam,5
+TR-5010-NAV-34,TR-5010,navy,34,25,Rotterdam,15
+TR-5015-BLA-XS,TR-5015,black,XS,27,Porto,10
+TR-5015-BLA-S,TR-5015,black,S,27,Rotterdam,5
+TR-5015-BLA-M,TR-5015,black,M,25,Rotterdam,15
+TR-5015-BLA-L,TR-5015,black,L,1,Porto,10
+TR-5015-BLA-XL,TR-5015,black,XL,55,Porto,15
+DR-6001-TER-XS,DR-6001,terracotta,XS,35,Rotterdam,10
+DR-6001-TER-S,DR-6001,terracotta,S,28,Porto,5
+DR-6001-TER-M,DR-6001,terracotta,M,43,Porto,15
+DR-6001-TER-L,DR-6001,terracotta,L,30,Rotterdam,15
+DR-6001-WHI-XS,DR-6001,white,XS,59,Porto,15
+DR-6001-WHI-S,DR-6001,white,S,2,Rotterdam,15
+DR-6001-WHI-M,DR-6001,white,M,56,Porto,5
+DR-6001-WHI-L,DR-6001,white,L,0,Porto,10
+DR-6005-BUR-XS,DR-6005,burgundy,XS,21,Porto,10
+DR-6005-BUR-S,DR-6005,burgundy,S,54,Porto,10
+DR-6005-BUR-M,DR-6005,burgundy,M,31,Rotterdam,15
+DR-6005-BUR-L,DR-6005,burgundy,L,23,Rotterdam,15
+DR-6005-CHA-XS,DR-6005,charcoal,XS,0,Rotterdam,5
+DR-6005-CHA-S,DR-6005,charcoal,S,13,Rotterdam,15
+DR-6005-CHA-M,DR-6005,charcoal,M,9,Porto,15
+DR-6005-CHA-L,DR-6005,charcoal,L,14,Porto,15
+AC-7001-GRE-S,AC-7001,grey marl,S,24,Rotterdam,15
+AC-7001-GRE-M,AC-7001,grey marl,M,48,Rotterdam,5
+AC-7001-GRE-L,AC-7001,grey marl,L,7,Rotterdam,10
+AC-7001-RUS-S,AC-7001,rust,S,59,Porto,10
+AC-7001-RUS-M,AC-7001,rust,M,13,Rotterdam,15
+AC-7001-RUS-L,AC-7001,rust,L,41,Rotterdam,5
+AC-7003-CHA-ONE,AC-7003,charcoal,ONE,20,Rotterdam,15
+AC-7003-OAT-ONE,AC-7003,oatmeal,ONE,23,Porto,15
+AC-7003-BUR-ONE,AC-7003,burgundy,ONE,33,Porto,5
+AC-7008-NAT-ONE,AC-7008,natural,ONE,53,Porto,5
+AC-7008-NAV-ONE,AC-7008,navy,ONE,24,Porto,15

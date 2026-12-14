@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Rank fusion: merging two result lists</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">BM25 scores and cosine similarities are on different scales, so only the positions are used.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Reciprocal Rank Fusion: each list gives a chunk 1 / (60 + rank) points. That is the whole method.</text>
+<text x="230.0" y="208" font-size="27" text-anchor="middle" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">BM25 ranking</text>
+<text x="1370.0" y="208" font-size="27" text-anchor="middle" font-weight="700" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Vector ranking</text>
+<text x="800.0" y="208" font-size="27" text-anchor="middle" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Fused ranking</text>
+<rect x="110" y="250" width="240" height="62" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="230.0" y="289.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#1   Chunk A</text>
+<rect x="110" y="342" width="240" height="62" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="230.0" y="381.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#2   Chunk B</text>
+<rect x="110" y="434" width="240" height="62" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="230.0" y="473.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#3   Chunk C</text>
+<rect x="110" y="526" width="240" height="62" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="230.0" y="565.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#4   Chunk D</text>
+<rect x="1250" y="250" width="240" height="62" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1370.0" y="289.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#1   Chunk C</text>
+<rect x="1250" y="342" width="240" height="62" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1370.0" y="381.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#2   Chunk A</text>
+<rect x="1250" y="434" width="240" height="62" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1370.0" y="473.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#3   Chunk E</text>
+<rect x="1250" y="526" width="240" height="62" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1370.0" y="565.4" font-size="24" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#4   Chunk F</text>
+<rect x="540" y="230" width="520" height="60" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="562" y="269" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#1   Chunk A</text>
+<text x="1040" y="269" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/61 + 1/62 = 0.0325</text>
+<path d="M350,281 C445.0,281 445.0,260 528,260" fill="none" stroke="#6d28d9" stroke-width="3"/>
+<polygon points="540.0,260.0 525.4,253.5 525.4,266.5" fill="#6d28d9"/>
+<path d="M1250,373 C1155.0,373 1155.0,260 1048,260" fill="none" stroke="#6d28d9" stroke-width="3"/>
+<polygon points="1060.0,260.0 1045.4,253.5 1045.4,266.5" fill="#6d28d9"/>
+<rect x="540" y="306" width="520" height="60" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="562" y="345" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#2   Chunk C</text>
+<text x="1040" y="345" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/63 + 1/61 = 0.0323</text>
+<path d="M350,465 C445.0,465 445.0,336 528,336" fill="none" stroke="#6d28d9" stroke-width="3"/>
+<polygon points="540.0,336.0 525.4,329.5 525.4,342.5" fill="#6d28d9"/>
+<path d="M1250,281 C1155.0,281 1155.0,336 1048,336" fill="none" stroke="#6d28d9" stroke-width="3"/>
+<polygon points="1060.0,336.0 1045.4,329.5 1045.4,342.5" fill="#6d28d9"/>
+<rect x="540" y="382" width="520" height="60" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="562" y="421" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#3   Chunk B</text>
+<text x="1040" y="421" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/62 = 0.0161</text>
+<path d="M350,373 C445.0,373 445.0,412 528,412" fill="none" stroke="#b45309" stroke-width="3"/>
+<polygon points="540.0,412.0 525.4,405.5 525.4,418.5" fill="#b45309"/>
+<rect x="540" y="458" width="520" height="60" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="562" y="497" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#4   Chunk E</text>
+<text x="1040" y="497" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/63 = 0.0159</text>
+<path d="M1250,465 C1155.0,465 1155.0,488 1048,488" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<polygon points="1060.0,488.0 1045.4,481.5 1045.4,494.5" fill="#1d4ed8"/>
+<rect x="540" y="534" width="520" height="60" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="562" y="573" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#5   Chunk D</text>
+<text x="1040" y="573" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/64 = 0.0156</text>
+<path d="M350,557 C445.0,557 445.0,564 528,564" fill="none" stroke="#b45309" stroke-width="3"/>
+<polygon points="540.0,564.0 525.4,557.5 525.4,570.5" fill="#b45309"/>
+<rect x="540" y="610" width="520" height="60" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="562" y="649" font-size="24" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">#6   Chunk F</text>
+<text x="1040" y="649" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">1/64 = 0.0156</text>
+<path d="M1250,557 C1155.0,557 1155.0,640 1048,640" fill="none" stroke="#1d4ed8" stroke-width="3"/>
+<polygon points="1060.0,640.0 1045.4,633.5 1045.4,646.5" fill="#1d4ed8"/>
+<rect x="110" y="700" width="1380" height="76" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="140" y="748" font-size="25" text-anchor="start" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">A chunk found by both lists beats a chunk that is first in only one.</text>
+<rect x="1010" y="718" width="171.60000000000002" height="38.0" rx="19.0" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="1095.8" y="744.0" font-size="20" text-anchor="middle" font-weight="600" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">found by both</text>
+<rect x="1190" y="718" width="126.80000000000001" height="38.0" rx="19.0" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="1253.4" y="744.0" font-size="20" text-anchor="middle" font-weight="600" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">BM25 only</text>
+<rect x="1332" y="718" width="149.20000000000002" height="38.0" rx="19.0" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="1406.6" y="744.0" font-size="20" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">vector only</text>
+</svg>

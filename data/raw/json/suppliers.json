@@ -1,0 +1,62 @@
+[
+  {
+    "id": "SUP-01",
+    "name": "Tecidos Minho",
+    "country": "Portugal",
+    "city": "Guimarães",
+    "specialties": ["organic cotton", "linen"],
+    "certifications": ["GOTS", "OEKO-TEX Standard 100"],
+    "partner_since": 2014,
+    "description": "Family-run mill weaving and knitting organic cotton jersey, oxford cloth and European flax linen. Fernhill's first and largest supplier."
+  },
+  {
+    "id": "SUP-02",
+    "name": "Lanificio Alpino",
+    "country": "Italy",
+    "city": "Biella",
+    "specialties": ["merino wool"],
+    "certifications": ["Responsible Wool Standard", "OEKO-TEX Standard 100"],
+    "partner_since": 2016,
+    "description": "Spinner and knitter of fine merino yarns sourced from mulesing-free farms. Produces all of Fernhill's merino knitwear, base layers and socks."
+  },
+  {
+    "id": "SUP-03",
+    "name": "Nordvik Tekstil",
+    "country": "Norway",
+    "city": "Bergen",
+    "specialties": ["recycled polyester", "waterproof membranes"],
+    "certifications": ["Global Recycled Standard", "bluesign"],
+    "partner_since": 2018,
+    "description": "Technical fabric maker producing PFC-free waterproof laminates and recycled insulation, tested in west-coast Norwegian weather."
+  },
+  {
+    "id": "SUP-04",
+    "name": "Anatolia Denim",
+    "country": "Turkey",
+    "city": "Denizli",
+    "specialties": ["denim"],
+    "certifications": ["GOTS"],
+    "partner_since": 2017,
+    "description": "Denim mill using organic cotton and a closed-loop indigo dyeing process that recycles 85 percent of its water."
+  },
+  {
+    "id": "SUP-05",
+    "name": "Highland Yarn Co.",
+    "country": "United Kingdom",
+    "city": "Hawick",
+    "specialties": ["lambswool", "cashmere"],
+    "certifications": ["Good Cashmere Standard"],
+    "partner_since": 2019,
+    "description": "Scottish Borders knitwear maker with a 140-year history, producing fully fashioned lambswool and cashmere pieces."
+  },
+  {
+    "id": "SUP-06",
+    "name": "Saigon Performance Fabrics",
+    "country": "Vietnam",
+    "city": "Ho Chi Minh City",
+    "specialties": ["recycled nylon", "stretch wovens"],
+    "certifications": ["Global Recycled Standard", "Fair Wear member"],
+    "partner_since": 2020,
+    "description": "Producer of durable stretch fabrics made from recycled fishing nets and industrial nylon waste."
+  }
+]

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Embeddings and vector search</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">An embedding model turns a text into numbers, so that similar meaning gives similar numbers.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Finds “jumper” for “sweater”. Always returns something, relevant or not.</text>
+<text x="70" y="200" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1  Embed every chunk once</text>
+<rect x="70" y="226" width="420" height="52" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="88" y="259" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">You have 30 days to return an item…</text>
+<path d="M496,252 L551.646249967115,309.38519527858733" fill="none" stroke="#6b675f" stroke-width="2"/>
+<polygon points="560.0,318.0 554.5,303.0 545.1,312.1" fill="#6b675f"/>
+<rect x="70" y="292" width="420" height="52" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="88" y="325" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Wash merino wool at 30 degrees…</text>
+<path d="M496,318 L548.0,318.0" fill="none" stroke="#6b675f" stroke-width="2"/>
+<polygon points="560.0,318.0 545.4,311.5 545.4,324.5" fill="#6b675f"/>
+<rect x="70" y="358" width="420" height="52" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="88" y="391" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Stormline Rain Shell, waterproof…</text>
+<path d="M496,384 L551.646249967115,326.61480472141267" fill="none" stroke="#6b675f" stroke-width="2"/>
+<polygon points="560.0,318.0 545.1,323.9 554.5,333.0" fill="#6b675f"/>
+<rect x="566" y="262" width="150" height="112" rx="12" fill="#eaf0fe" stroke="#1d4ed8" stroke-width="2"/>
+<text x="641" y="310" font-size="21" text-anchor="middle" font-weight="700" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">embedding</text>
+<text x="641" y="338" font-size="21" text-anchor="middle" font-weight="700" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">model</text>
+<text x="70" y="462" font-size="20" text-anchor="start" font-weight="400" fill="#1d4ed8" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[ 0.12, -0.48, 0.07, … ]</text>
+<text x="70" y="496" font-size="20" text-anchor="start" font-weight="400" fill="#1d4ed8" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[-0.31,  0.22, 0.64, … ]</text>
+<text x="70" y="530" font-size="20" text-anchor="start" font-weight="400" fill="#1d4ed8" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[ 0.55,  0.09, -0.27, … ]</text>
+<text x="70" y="436" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">384 numbers per chunk, stored in a vector database:</text>
+<text x="70" y="610" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">2  At query time</text>
+<text x="70" y="648.0" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Embed the prompt the same way.</text>
+<text x="70" y="679.9" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Return the chunks whose vectors point in</text>
+<text x="70" y="711.8" font-size="22" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">the most similar direction (cosine similarity).</text>
+<rect x="800" y="170" width="730" height="610" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="820" y="204" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Meaning as position (384 dimensions drawn as 2)</text>
+<circle cx="939.361835507845" cy="361.81256953645595" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1017.7927518984422" cy="351.7439752503369" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="972.2303522184292" cy="332.1408423361635" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="945.9106309626893" cy="329.51083486689987" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="941.5252701676707" cy="326.59036647347585" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="967.0854463093035" cy="333.4910210084236" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="948.4123340908916" cy="334.5909120132381" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="955.8218774919357" cy="311.14758352979015" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="912.6983790930466" cy="292.63393017424676" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="978.394760571897" cy="319.23343677873027" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1062.1824456676686" cy="317.9352481333883" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="952.3546456158815" cy="353.23058914375264" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="981.3642316317961" cy="350.9632342151614" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="972.6899007065194" cy="307.71686266885166" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="931.3299184208304" cy="282.6437250554899" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="986.5536881510153" cy="308.84476430742654" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="943.1091129937423" cy="326.00580258984024" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="962.014634919248" cy="335.4430528727644" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="978.122145822405" cy="359.65085784884644" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="942.0834637152731" cy="321.8183718308847" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="988.5783449278633" cy="323.30571999597726" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="930.696100080019" cy="262.5899089973563" r="7" fill="#0f766e" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<text x="960" y="244" font-size="21" text-anchor="middle" font-weight="700" fill="#0f766e" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">returns and shipping</text>
+<circle cx="1337.747752633846" cy="254.27360122606922" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1318.7999042430363" cy="316.37062854326854" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1344.7327054351042" cy="327.5307845355161" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1449.570371488679" cy="377.1845429075037" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1338.7767292690705" cy="300.5335094249777" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1371.2414121044665" cy="298.29317485086256" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1295.7300899236554" cy="291.4415705711192" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1412.5708068235278" cy="327.4502216839635" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1316.7866947543582" cy="317.8487650817657" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1275.6356839027337" cy="266.7742642115654" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1428.2702066181132" cy="337.1071837203323" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1366.6726756351607" cy="292.4968733382026" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1349.7883319007674" cy="298.75199974025713" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1345.0092192923094" cy="312.1536678570719" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1278.8005539986339" cy="237.87035599991844" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1340.9447297081144" cy="296.69538410105207" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1344.2941591363633" cy="297.10974493261654" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1349.8772110952798" cy="298.1233854438202" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1346.955526627934" cy="309.44401592893627" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1341.4291835627891" cy="290.2352956810123" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1340.5604908074113" cy="300.4549517143322" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1377.4602003778846" cy="269.6908220061456" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1282.742766087291" cy="275.59146210529514" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1356.045435280375" cy="288.8307122058538" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1352.142446978919" cy="279.7775052356885" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1368.6477052016494" cy="286.98359751321965" r="7" fill="#7c3aed" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<text x="1340" y="214" font-size="21" text-anchor="middle" font-weight="700" fill="#7c3aed" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">products</text>
+<circle cx="945.3285843252281" cy="691.2311244649738" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="956.7000066274692" cy="572.9341000739869" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1012.0156740062276" cy="633.0971538091671" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="970.635326732534" cy="632.9167090537709" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1010.3356184908158" cy="630.1611768962689" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1005.6991869386177" cy="631.8531807898619" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1094.0127953621181" cy="560.367031314877" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1030.0846156371297" cy="669.1246026920256" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1070.33704969067" cy="634.4550425358503" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="957.9246135729685" cy="615.8716717218103" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1026.7757087049877" cy="620.5095824723866" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="977.8887155509551" cy="710.3481574398107" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1026.0164786055443" cy="620.0887855638765" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="999.9162408951009" cy="621.3158765323486" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1041.4989043624698" cy="639.98579394831" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1018.0398960127055" cy="640.0526326633856" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1009.4029006886682" cy="630.7249472126073" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1010.2225514755651" cy="630.239365484349" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1003.4689994288635" cy="626.2813745544738" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1016.5865312019185" cy="624.8622119127788" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="991.2875868531552" cy="617.5081629626101" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="990.8114925886299" cy="651.082499503465" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="960.0582035719833" cy="674.1430307217641" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1083.9591498075652" cy="627.352617484804" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1032.4887488667741" cy="626.2190773761586" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1011.8794172244652" cy="631.0803022359166" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1015.2130953580777" cy="623.8920806215942" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1063.9977783927638" cy="696.701573410628" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1073.1113361561056" cy="637.0911330955098" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="997.7198867609844" cy="617.577491274207" r="7" fill="#ca8a04" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<text x="1010" y="544" font-size="21" text-anchor="middle" font-weight="700" fill="#ca8a04" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">reviews</text>
+<circle cx="1306.4287619434758" cy="596.4909947108036" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1381.2073866103397" cy="608.800946992259" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1360.8248122614477" cy="618.2230540456707" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1396.7852400005709" cy="587.0726845274421" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1374.61173918578" cy="616.1704350275513" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1358.053542296039" cy="660.4789626691297" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1361.9459117192973" cy="621.354193618199" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1467.8489949113102" cy="602.6114073687652" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1390.8423616411922" cy="588.5615921362705" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1376.2408915755589" cy="682.6470177984289" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1362.555571250317" cy="571.2912241889023" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1364.432609359735" cy="609.2118643399219" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1362.346368509204" cy="608.9563543837796" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<circle cx="1355.2250115997206" cy="580.1094975107038" r="7" fill="#b91c1c" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+<text x="1370" y="524" font-size="21" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">supplier reports</text>
+<line x1="1085" y1="410" x2="985" y2="345" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="985" cy="345" r="10" fill="#0f766e" stroke="#1c1b19" stroke-width="2.5"/>
+<line x1="1085" y1="410" x2="1000" y2="372" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="1000" cy="372" r="10" fill="#0f766e" stroke="#1c1b19" stroke-width="2.5"/>
+<line x1="1085" y1="410" x2="948" y2="392" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="948" cy="392" r="10" fill="#0f766e" stroke="#1c1b19" stroke-width="2.5"/>
+<path d="M1085,393 L1100,422 L1070,422 Z" fill="#b91c1c" stroke="#fff" stroke-width="2"/>
+<text x="1111" y="416" font-size="21" text-anchor="start" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“can I swap my jumper?”</text>
+<text x="1111" y="444" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">no word in common with “return”</text>
+</svg>

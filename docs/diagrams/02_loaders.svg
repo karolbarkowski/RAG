@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Loaders: every format becomes the same thing</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">A loader knows one file format. Its output is always a list of Documents.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Above this layer, nothing knows what kind of file the text came from.</text>
+<text x="70" y="186" font-size="24" text-anchor="start" font-weight="700" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">File on disk</text>
+<text x="1010" y="186" font-size="24" text-anchor="start" font-weight="700" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Document(id, text, source, format, metadata)</text>
+<rect x="70" y="204" width="470" height="132" rx="12" fill="#e6f4f2" stroke="#0f766e" stroke-width="2"/>
+<text x="90" y="238" font-size="23" text-anchor="start" font-weight="700" fill="#0f766e" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">returns_policy.md</text>
+<text x="90" y="268.0" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve"># Returns and Exchanges Policy</text>
+<text x="90" y="291.4" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">You have 30 days from the</text>
+<text x="90" y="314.8" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">delivery date to return…</text>
+<path d="M552,270 L986.0,270.0" fill="none" stroke="#0f766e" stroke-width="3"/>
+<polygon points="998.0,270.0 983.4,263.5 983.4,276.5" fill="#0f766e"/>
+<rect x="640" y="238" width="280" height="64" rx="32" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+<text x="780" y="266" font-size="23" text-anchor="middle" font-weight="700" fill="#0f766e" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">TextLoader</text>
+<text x="780" y="290" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1 Document = the whole file</text>
+<rect x="1010" y="204" width="520" height="132" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<rect x="1010" y="204" width="14" height="132" rx="4" fill="#0f766e"/>
+<text x="1044" y="244.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve"># Returns and Exchanges Policy</text>
+<text x="1044" y="272.5" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">You have 30 days from the delivery…</text>
+<rect x="70" y="354" width="470" height="132" rx="12" fill="#f1ebfd" stroke="#7c3aed" stroke-width="2"/>
+<text x="90" y="388" font-size="23" text-anchor="start" font-weight="700" fill="#7c3aed" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">products.json</text>
+<text x="90" y="418.0" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">{&quot;id&quot;: &quot;TS-1042&quot;,</text>
+<text x="90" y="441.4" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve"> &quot;name&quot;: &quot;Harbour Organic Tee&quot;,</text>
+<text x="90" y="464.8" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve"> &quot;price_eur&quot;: 29, …}</text>
+<path d="M552,420 L986.0,420.0" fill="none" stroke="#7c3aed" stroke-width="3"/>
+<polygon points="998.0,420.0 983.4,413.5 983.4,426.5" fill="#7c3aed"/>
+<rect x="640" y="388" width="280" height="64" rx="32" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="780" y="416" font-size="23" text-anchor="middle" font-weight="700" fill="#7c3aed" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">JsonLoader</text>
+<text x="780" y="440" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1 Document = one object</text>
+<rect x="1010" y="354" width="520" height="132" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<rect x="1010" y="354" width="14" height="132" rx="4" fill="#7c3aed"/>
+<text x="1044" y="394.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">id: TS-1042</text>
+<text x="1044" y="422.5" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">name: Harbour Organic Tee</text>
+<text x="1044" y="451.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">price_eur: 29</text>
+<rect x="70" y="504" width="470" height="132" rx="12" fill="#fbf5df" stroke="#ca8a04" stroke-width="2"/>
+<text x="90" y="538" font-size="23" text-anchor="start" font-weight="700" fill="#ca8a04" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">reviews.csv</text>
+<text x="90" y="568.0" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">review_id,product_id,rating,title</text>
+<text x="90" y="591.4" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">R-001,JK-4001,5,Bone dry after…</text>
+<text x="90" y="614.8" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">R-002,JK-4001,4,Great shell but…</text>
+<path d="M552,570 L986.0,570.0" fill="none" stroke="#ca8a04" stroke-width="3"/>
+<polygon points="998.0,570.0 983.4,563.5 983.4,576.5" fill="#ca8a04"/>
+<rect x="640" y="538" width="280" height="64" rx="32" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/>
+<text x="780" y="566" font-size="23" text-anchor="middle" font-weight="700" fill="#ca8a04" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">CsvLoader</text>
+<text x="780" y="590" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1 Document = one row</text>
+<rect x="1010" y="504" width="520" height="132" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<rect x="1010" y="504" width="14" height="132" rx="4" fill="#ca8a04"/>
+<text x="1044" y="544.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">review_id: R-001</text>
+<text x="1044" y="572.5" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">product_id: JK-4001</text>
+<text x="1044" y="601.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">rating: 5</text>
+<rect x="70" y="654" width="470" height="132" rx="12" fill="#fbeeee" stroke="#b91c1c" stroke-width="2"/>
+<text x="90" y="688" font-size="23" text-anchor="start" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">supplier_handbook.pdf</text>
+<text x="90" y="718.0" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">(binary file)</text>
+<text x="90" y="741.4" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">pages with headings,</text>
+<text x="90" y="764.8" font-size="18" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">paragraphs and tables</text>
+<path d="M552,720 L986.0,720.0" fill="none" stroke="#b91c1c" stroke-width="3"/>
+<polygon points="998.0,720.0 983.4,713.5 983.4,726.5" fill="#b91c1c"/>
+<rect x="640" y="688" width="280" height="64" rx="32" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+<text x="780" y="716" font-size="23" text-anchor="middle" font-weight="700" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">PdfLoader</text>
+<text x="780" y="740" font-size="17" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1 Document = one page</text>
+<rect x="1010" y="654" width="520" height="132" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<rect x="1010" y="654" width="14" height="132" rx="4" fill="#b91c1c"/>
+<text x="1044" y="694.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">3. Quality requirements</text>
+<text x="1044" y="722.5" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">Each fabric delivery is inspected</text>
+<text x="1044" y="751.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">using the four-point system…</text>
+</svg>

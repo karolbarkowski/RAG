@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">SQL: answers that have to be computed</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Text search can find a row. It cannot count rows or add them up.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Question templates are rules, not a model writing SQL: predictable, and limited to what was foreseen.</text>
+<rect x="70" y="180" width="640" height="76" rx="12" fill="#ffffff" stroke="#1f3a5f" stroke-width="2"/>
+<text x="390.0" y="227.45" font-size="27" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“how many TS-1042 are in stock?”</text>
+<path d="M390,256 L390.0,300.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="390.0,312.0 396.5,297.4 383.5,297.4" fill="#6b675f"/>
+<rect x="70" y="316" width="640" height="150" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="96" y="356" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Entity linking finds</text>
+<rect x="310" y="330" width="202.4" height="39.9" rx="19.95" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="411.2" y="357.3" font-size="21" text-anchor="middle" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">product TS-1042</text>
+<text x="96" y="420" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Trigger words find</text>
+<rect x="310" y="394" width="143.60000000000002" height="39.9" rx="19.95" fill="#fcebf3" stroke="#be185d" stroke-width="2"/>
+<text x="381.8" y="421.3" font-size="21" text-anchor="middle" font-weight="600" fill="#be185d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“in stock”</text>
+<path d="M390,466 L390.0,510.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="390.0,522.0 396.5,507.4 383.5,507.4" fill="#6b675f"/>
+<rect x="70" y="526" width="640" height="76" rx="12" fill="#fcebf3" stroke="#be185d" stroke-width="2"/>
+<text x="390.0" y="573.45" font-size="27" text-anchor="middle" font-weight="600" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">template: product_stock</text>
+<text x="390" y="646" font-size="21" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">13 templates: stock, sales, ratings, prices, orders…</text>
+<text x="390" y="678" font-size="21" text-anchor="middle" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">A prompt that matches none gets no SQL answer.</text>
+<path d="M716,564 C776.0,564 776.0,300 824,300" fill="none" stroke="#be185d" stroke-width="3"/>
+<polygon points="836.0,300.0 821.4,293.5 821.4,306.5" fill="#be185d"/>
+<rect x="840" y="180" width="690" height="230" rx="12" fill="#1c1b19"/>
+<text x="866" y="218" font-size="18" text-anchor="start" font-weight="400" fill="#a8a399" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">runs on a read-only SQLite database</text>
+<text x="866" y="262.0" font-size="22" text-anchor="start" font-weight="400" fill="#fde68a" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">SELECT color, size, stock, warehouse,</text>
+<text x="866" y="295.0" font-size="22" text-anchor="start" font-weight="400" fill="#fde68a" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">       stock &lt;= reorder_level AS low</text>
+<text x="866" y="328.0" font-size="22" text-anchor="start" font-weight="400" fill="#fde68a" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">FROM inventory</text>
+<text x="866" y="361.0" font-size="22" text-anchor="start" font-weight="400" fill="#fde68a" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">WHERE product_id = &#x27;TS-1042&#x27;</text>
+<path d="M1185,410 L1185.0,454.0" fill="none" stroke="#be185d" stroke-width="3"/>
+<polygon points="1185.0,466.0 1191.5,451.4 1178.5,451.4" fill="#be185d"/>
+<rect x="840" y="470" width="690" height="290" rx="12" fill="#fcebf3" stroke="#be185d" stroke-width="2"/>
+<text x="866" y="510" font-size="20" text-anchor="start" font-weight="700" fill="#be185d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Fact placed first in the context</text>
+<text x="866" y="552.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">Stock of Harbour Organic Tee (TS-1042):</text>
+<text x="866" y="582.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">334 units in total.</text>
+<text x="866" y="612.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">- white, size XS: 32 in Rotterdam</text>
+<text x="866" y="642.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">- white, size S: 10 in Rotterdam</text>
+<text x="866" y="672.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">  (at or below reorder level)</text>
+<text x="866" y="702.0" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">- …</text>
+</svg>

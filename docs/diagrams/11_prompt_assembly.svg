@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Assembling the augmented prompt</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Facts first, then the best text chunks, while they fit the word budget.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The user&#x27;s prompt is never rewritten. It arrives with the passages that answer it.</text>
+<text x="70" y="200" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1  Ranked items</text>
+<rect x="70" y="222" width="600" height="58" rx="12" fill="#eaf6ed" stroke="#15803d" stroke-width="2"/>
+<text x="92" y="259" font-size="22" text-anchor="start" font-weight="700" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">[1]</text>
+<text x="140" y="259" font-size="21" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">graph:country/Norway</text>
+<text x="650" y="259" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">22 words</text>
+<rect x="70" y="292" width="600" height="58" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="92" y="329" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">[2]</text>
+<text x="140" y="329" font-size="21" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">suppliers.json:SUP-03</text>
+<text x="650" y="329" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">37 words</text>
+<rect x="70" y="362" width="600" height="58" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="92" y="399" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">[3]</text>
+<text x="140" y="399" font-size="21" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">sustainability_report p2 #0</text>
+<text x="650" y="399" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">167 words</text>
+<rect x="70" y="432" width="600" height="58" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="92" y="469" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">[4]</text>
+<text x="140" y="469" font-size="21" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">faq.md #1</text>
+<text x="650" y="469" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">194 words</text>
+<rect x="70" y="502" width="600" height="58" rx="12" fill="#f1ebfd" stroke="#6d28d9" stroke-width="2"/>
+<text x="92" y="539" font-size="22" text-anchor="start" font-weight="700" fill="#6d28d9" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">[5]</text>
+<text x="140" y="539" font-size="21" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">sustainability_report p2 #1</text>
+<text x="650" y="539" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">110 words</text>
+<rect x="70" y="572" width="600" height="58" rx="12" fill="#f1efea" stroke="#6b675f" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="92" y="609" font-size="22" text-anchor="start" font-weight="700" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✗</text>
+<text x="140" y="609" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">about.md #0</text>
+<text x="650" y="609" font-size="19" text-anchor="end" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">215 words</text>
+<text x="70" y="690" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">2  Word budget: 600</text>
+<rect x="70" y="712" width="22" height="50" rx="4" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+<rect x="92" y="712" width="37" height="50" rx="4" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/>
+<rect x="129" y="712" width="167" height="50" rx="4" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/>
+<text x="212.5" y="745" font-size="19" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">167</text>
+<rect x="296" y="712" width="194" height="50" rx="4" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/>
+<text x="393.0" y="745" font-size="19" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">194</text>
+<rect x="490" y="712" width="110" height="50" rx="4" fill="#6d28d9" stroke="#ffffff" stroke-width="2"/>
+<text x="545.0" y="745" font-size="19" text-anchor="middle" font-weight="700" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">110</text>
+<rect x="600" y="712" width="70" height="50" rx="4" fill="#e7e3da" stroke="#ffffff" stroke-width="2"/>
+<text x="690" y="745" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">530 used</text>
+<text x="860" y="200" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">3  What the LLM receives</text>
+<rect x="860" y="222" width="670" height="540" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<rect x="884" y="246" width="622" height="78" rx="6" fill="#e5e7eb"/>
+<text x="900" y="278.0" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">Answer the question using the context below.</text>
+<text x="900" y="306.5" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">Cite the sources you use by their number.</text>
+<text x="900" y="362" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">### Context</text>
+<rect x="884" y="382" width="622" height="74" rx="6" fill="#eaf6ed"/>
+<rect x="884" y="382" width="8" height="74" rx="3" fill="#15803d"/>
+<text x="906" y="412" font-size="18" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[1] source: graph:country/Norway</text>
+<text x="906" y="440" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">Supplier located there: Nordvik Tekstil…</text>
+<rect x="884" y="468" width="622" height="74" rx="6" fill="#f1ebfd"/>
+<rect x="884" y="468" width="8" height="74" rx="3" fill="#6d28d9"/>
+<text x="906" y="498" font-size="18" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[2] source: suppliers.json:SUP-03</text>
+<text x="906" y="526" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">name: Nordvik Tekstil  country: Norway…</text>
+<rect x="884" y="554" width="622" height="74" rx="6" fill="#f1ebfd"/>
+<rect x="884" y="554" width="8" height="74" rx="3" fill="#6d28d9"/>
+<text x="906" y="584" font-size="18" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">[3] … [5]</text>
+<text x="906" y="612" font-size="18" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">three more chunks</text>
+<text x="900" y="668" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">### Question</text>
+<rect x="884" y="686" width="622" height="52" rx="6" fill="#fde68a"/>
+<text x="900" y="720" font-size="20" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">which products use fabric from Norway?</text>
+<path d="M690,480 L838.0,480.0" fill="none" stroke="#6b675f" stroke-width="3"/>
+<polygon points="850.0,480.0 835.4,473.5 835.4,486.5" fill="#6b675f"/>
+</svg>

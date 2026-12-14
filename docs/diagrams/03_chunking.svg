@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Chunking: where to cut a Document</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The same Document, split four ways. Each small block is a sentence; gaps separate paragraphs.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">No best strategy or size exists. It is a setting you measure, not one you reason out.</text>
+<text x="70" y="206" font-size="30" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">record</text>
+<text x="70" y="238" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Do not split.</text>
+<text x="70" y="262" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">For rows and objects.</text>
+<rect x="330" y="190" width="66" height="40" rx="5" fill="#9db4cc"/>
+<rect x="402" y="190" width="104" height="40" rx="5" fill="#9db4cc"/>
+<rect x="512" y="190" width="82" height="40" rx="5" fill="#9db4cc"/>
+<rect x="628" y="190" width="126" height="40" rx="5" fill="#c9b79c"/>
+<rect x="760" y="190" width="94" height="40" rx="5" fill="#c9b79c"/>
+<rect x="888" y="190" width="77" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="971" y="190" width="110" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1087" y="190" width="60" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1153" y="190" width="88" height="40" rx="5" fill="#a9c4ae"/>
+<text x="70" y="356" font-size="30" text-anchor="start" font-weight="700" fill="#b91c1c" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">fixed</text>
+<text x="70" y="388" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">A window of N words.</text>
+<text x="70" y="412" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Cuts mid-sentence.</text>
+<rect x="330" y="340" width="66" height="40" rx="5" fill="#9db4cc"/>
+<rect x="402" y="340" width="104" height="40" rx="5" fill="#9db4cc"/>
+<rect x="512" y="340" width="82" height="40" rx="5" fill="#9db4cc"/>
+<rect x="628" y="340" width="126" height="40" rx="5" fill="#c9b79c"/>
+<rect x="760" y="340" width="94" height="40" rx="5" fill="#c9b79c"/>
+<rect x="888" y="340" width="77" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="971" y="340" width="110" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1087" y="340" width="60" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1153" y="340" width="88" height="40" rx="5" fill="#a9c4ae"/>
+<text x="70" y="506" font-size="30" text-anchor="start" font-weight="700" fill="#1d4ed8" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">sentence</text>
+<text x="70" y="538" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Whole sentences,</text>
+<text x="70" y="562" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">packed up to N words.</text>
+<rect x="330" y="490" width="66" height="40" rx="5" fill="#9db4cc"/>
+<rect x="402" y="490" width="104" height="40" rx="5" fill="#9db4cc"/>
+<rect x="512" y="490" width="82" height="40" rx="5" fill="#9db4cc"/>
+<rect x="628" y="490" width="126" height="40" rx="5" fill="#c9b79c"/>
+<rect x="760" y="490" width="94" height="40" rx="5" fill="#c9b79c"/>
+<rect x="888" y="490" width="77" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="971" y="490" width="110" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1087" y="490" width="60" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1153" y="490" width="88" height="40" rx="5" fill="#a9c4ae"/>
+<text x="70" y="656" font-size="30" text-anchor="start" font-weight="700" fill="#15803d" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">recursive</text>
+<text x="70" y="688" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Paragraphs first,</text>
+<text x="70" y="712" font-size="19" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">smaller only if needed.</text>
+<rect x="330" y="640" width="66" height="40" rx="5" fill="#9db4cc"/>
+<rect x="402" y="640" width="104" height="40" rx="5" fill="#9db4cc"/>
+<rect x="512" y="640" width="82" height="40" rx="5" fill="#9db4cc"/>
+<rect x="628" y="640" width="126" height="40" rx="5" fill="#c9b79c"/>
+<rect x="760" y="640" width="94" height="40" rx="5" fill="#c9b79c"/>
+<rect x="888" y="640" width="77" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="971" y="640" width="110" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1087" y="640" width="60" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="1153" y="640" width="88" height="40" rx="5" fill="#a9c4ae"/>
+<rect x="322" y="182" width="927" height="56" rx="10" fill="none" stroke="#1f3a5f" stroke-width="4"/>
+<text x="785.5" y="264" font-size="18" text-anchor="middle" font-weight="600" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1 chunk</text>
+<rect x="333.0" y="332" width="221.75" height="56" rx="10" fill="none" stroke="#b91c1c" stroke-width="4"/>
+<text x="443.875" y="414" font-size="18" text-anchor="middle" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 0</text>
+<rect x="560.75" y="332" width="221.75" height="56" rx="10" fill="none" stroke="#b91c1c" stroke-width="4"/>
+<text x="671.625" y="414" font-size="18" text-anchor="middle" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 1</text>
+<rect x="788.5" y="332" width="221.75" height="56" rx="10" fill="none" stroke="#b91c1c" stroke-width="4"/>
+<text x="899.375" y="414" font-size="18" text-anchor="middle" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 2</text>
+<rect x="1016.25" y="332" width="221.75" height="56" rx="10" fill="none" stroke="#b91c1c" stroke-width="4"/>
+<text x="1127.125" y="414" font-size="18" text-anchor="middle" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 3</text>
+<text x="1271" y="368" font-size="20" text-anchor="start" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✗ sentences cut in half</text>
+<rect x="324" y="482" width="188" height="56" rx="10" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<text x="418.0" y="564" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 0</text>
+<rect x="506" y="482" width="254" height="56" rx="10" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<text x="633.0" y="564" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 1</text>
+<rect x="754" y="482" width="217" height="56" rx="10" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<text x="862.5" y="564" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 2</text>
+<rect x="965" y="482" width="282" height="56" rx="10" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+<text x="1106.0" y="564" font-size="18" text-anchor="middle" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 3</text>
+<text x="1271" y="518" font-size="20" text-anchor="start" font-weight="600" fill="#1d4ed8" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓ sentences whole</text>
+<text x="1271" y="544" font-size="20" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✗ paragraphs mixed</text>
+<rect x="324" y="632" width="276" height="56" rx="10" fill="none" stroke="#15803d" stroke-width="4"/>
+<text x="462.0" y="714" font-size="18" text-anchor="middle" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 0</text>
+<rect x="622" y="632" width="238" height="56" rx="10" fill="none" stroke="#15803d" stroke-width="4"/>
+<text x="741.0" y="714" font-size="18" text-anchor="middle" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 1</text>
+<rect x="882" y="632" width="365" height="56" rx="10" fill="none" stroke="#15803d" stroke-width="4"/>
+<text x="1064.5" y="714" font-size="18" text-anchor="middle" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunk 2</text>
+<text x="1271" y="668" font-size="20" text-anchor="start" font-weight="600" fill="#15803d" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓ one topic per chunk</text>
+<text x="1271" y="218" font-size="20" text-anchor="start" font-weight="600" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">✓ a record is already</text>
+<text x="1271" y="244" font-size="20" text-anchor="start" font-weight="600" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">   one unit of meaning</text>
+</svg>

@@ -1,0 +1,321 @@
+[
+  {
+    "id": "TS-1042",
+    "name": "Harbour Organic Tee",
+    "category": "T-Shirts",
+    "collection": "City Essentials",
+    "price_eur": 29,
+    "description": "The tee that started Fernhill. Heavyweight 220 gsm jersey with a ribbed crew neck that keeps its shape wash after wash. Soft against the skin and substantial enough to wear on its own.",
+    "materials": [{"name": "organic cotton", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "regular", "season": "all-year", "waterproof": false, "warmth": 1},
+    "variants": [
+      {"color": "white", "sizes": ["XS", "S", "M", "L", "XL"]},
+      {"color": "navy", "sizes": ["XS", "S", "M", "L", "XL"]},
+      {"color": "moss", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TR-5001", "JK-4020"]
+  },
+  {
+    "id": "TS-1043",
+    "name": "Breton Stripe Long Sleeve",
+    "category": "T-Shirts",
+    "collection": "Coastal Summer",
+    "price_eur": 39,
+    "description": "A classic sailor's top with a boat neck and yarn-dyed stripes. Mid-weight jersey that takes the edge off a sea breeze on cool evenings.",
+    "materials": [{"name": "organic cotton", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "relaxed", "season": "spring-summer", "waterproof": false, "warmth": 2},
+    "variants": [
+      {"color": "ecru navy", "sizes": ["XS", "S", "M", "L", "XL"]},
+      {"color": "ecru red", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TR-5010", "AC-7008"]
+  },
+  {
+    "id": "SH-2010",
+    "name": "Minho Linen Shirt",
+    "category": "Shirts",
+    "collection": "Coastal Summer",
+    "price_eur": 69,
+    "description": "Airy shirt woven from European flax. Breathes in high heat and dries quickly after a swim. Garment-washed so it is soft from the first wear.",
+    "materials": [{"name": "linen", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "relaxed", "season": "spring-summer", "waterproof": false, "warmth": 1},
+    "variants": [
+      {"color": "sand", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "sky", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "white", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TR-5010"]
+  },
+  {
+    "id": "SH-2015",
+    "name": "Oxford Everyday Shirt",
+    "category": "Shirts",
+    "collection": "City Essentials",
+    "price_eur": 59,
+    "description": "Button-down shirt in a sturdy oxford weave. Smart enough for the office, relaxed enough for the weekend, and better looking after fifty washes than after five.",
+    "materials": [{"name": "organic cotton", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "regular", "season": "all-year", "waterproof": false, "warmth": 2},
+    "variants": [
+      {"color": "white", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "light blue", "sizes": ["S", "M", "L", "XL"]}
+    ],
+    "pairs_with": ["TR-5001", "KN-3001"]
+  },
+  {
+    "id": "KN-3001",
+    "name": "Alpine Merino Crew",
+    "category": "Knitwear",
+    "collection": "Winter Hearth",
+    "price_eur": 119,
+    "description": "Fine-gauge crew neck jumper in 19.5 micron merino. Warm without bulk, never itchy, and it layers neatly under a coat or over a shirt.",
+    "materials": [{"name": "merino wool", "percent": 100, "supplier_id": "SUP-02"}],
+    "attributes": {"fit": "regular", "season": "autumn-winter", "waterproof": false, "warmth": 4},
+    "variants": [
+      {"color": "charcoal", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "oat", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "forest", "sizes": ["M", "L"]}
+    ],
+    "pairs_with": ["SH-2015", "TR-5001"]
+  },
+  {
+    "id": "KN-3005",
+    "name": "Fjord Merino Base Layer",
+    "category": "Knitwear",
+    "collection": "Trail Autumn",
+    "price_eur": 79,
+    "description": "Close-fitting long sleeve top to wear next to the skin. Moves sweat away on the climb, holds heat when you stop, and stays fresh for days on a multi-day trek.",
+    "materials": [
+      {"name": "merino wool", "percent": 87, "supplier_id": "SUP-02"},
+      {"name": "recycled nylon", "percent": 13, "supplier_id": "SUP-06"}
+    ],
+    "attributes": {"fit": "slim", "season": "autumn-winter", "waterproof": false, "warmth": 3},
+    "variants": [
+      {"color": "black", "sizes": ["XS", "S", "M", "L", "XL"]},
+      {"color": "slate", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["JK-4001", "TR-5015", "AC-7001"]
+  },
+  {
+    "id": "KN-3020",
+    "name": "Hawick Lambswool Cardigan",
+    "category": "Knitwear",
+    "collection": "Winter Hearth",
+    "price_eur": 139,
+    "description": "Chunky shawl-collar cardigan knitted in the Scottish Borders. Horn buttons, two patch pockets, and the kind of weight you want by the fire.",
+    "materials": [{"name": "lambswool", "percent": 100, "supplier_id": "SUP-05"}],
+    "attributes": {"fit": "relaxed", "season": "autumn-winter", "waterproof": false, "warmth": 5},
+    "variants": [
+      {"color": "oatmeal", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "bottle green", "sizes": ["M", "L", "XL"]}
+    ],
+    "pairs_with": ["SH-2015", "AC-7003"]
+  },
+  {
+    "id": "JK-4001",
+    "name": "Stormline Rain Shell",
+    "category": "Jackets",
+    "collection": "Trail Autumn",
+    "price_eur": 189,
+    "description": "Three-layer hardshell that keeps you dry through sustained downpours on exposed mountain paths. Fully taped seams, a helmet-compatible hood and underarm vents. Packs into its own pocket.",
+    "materials": [{"name": "recycled polyester", "percent": 100, "supplier_id": "SUP-03"}],
+    "attributes": {"fit": "regular", "season": "all-year", "waterproof": true, "waterproof_rating_mm": 20000, "warmth": 2},
+    "variants": [
+      {"color": "storm blue", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "signal orange", "sizes": ["S", "M", "L"]},
+      {"color": "black", "sizes": ["S", "M", "L", "XL"]}
+    ],
+    "pairs_with": ["KN-3005", "TR-5005"]
+  },
+  {
+    "id": "JK-4005",
+    "name": "Tundra Insulated Parka",
+    "category": "Jackets",
+    "collection": "Winter Hearth",
+    "price_eur": 259,
+    "description": "Thigh-length parka built for standing on frozen platforms. Recycled synthetic fill stays warm when damp, and the waterproof outer shrugs off sleet and wet snow. Comfortable down to minus 15 degrees.",
+    "materials": [{"name": "recycled polyester", "percent": 100, "supplier_id": "SUP-03"}],
+    "attributes": {"fit": "regular", "season": "autumn-winter", "waterproof": true, "waterproof_rating_mm": 10000, "warmth": 5},
+    "variants": [
+      {"color": "midnight", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "olive", "sizes": ["M", "L", "XL"]}
+    ],
+    "pairs_with": ["KN-3001", "AC-7003"]
+  },
+  {
+    "id": "JK-4010",
+    "name": "Ridge Softshell Jacket",
+    "category": "Jackets",
+    "collection": "Trail Autumn",
+    "price_eur": 149,
+    "description": "Stretchy, wind-resistant jacket for fast days in the hills. Sheds light showers and breathes far better than a hardshell, so it stays on when the pace picks up.",
+    "materials": [
+      {"name": "recycled nylon", "percent": 90, "supplier_id": "SUP-06"},
+      {"name": "elastane", "percent": 10, "supplier_id": "SUP-06"}
+    ],
+    "attributes": {"fit": "slim", "season": "spring-autumn", "waterproof": false, "warmth": 3},
+    "variants": [
+      {"color": "graphite", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "rust", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TR-5005", "KN-3005"]
+  },
+  {
+    "id": "JK-4020",
+    "name": "Dockside Denim Jacket",
+    "category": "Jackets",
+    "collection": "City Essentials",
+    "price_eur": 99,
+    "description": "Trucker-style jacket in 13 oz rigid denim. Starts stiff and dark, then fades and softens into something that is entirely yours.",
+    "materials": [{"name": "denim", "percent": 100, "supplier_id": "SUP-04"}],
+    "attributes": {"fit": "regular", "season": "spring-autumn", "waterproof": false, "warmth": 2},
+    "variants": [
+      {"color": "indigo", "sizes": ["S", "M", "L", "XL"]},
+      {"color": "washed black", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TS-1042", "TR-5001"]
+  },
+  {
+    "id": "TR-5001",
+    "name": "Anatolia Straight Jeans",
+    "category": "Trousers",
+    "collection": "City Essentials",
+    "price_eur": 89,
+    "description": "Five-pocket jeans with a straight leg and a mid rise. Rigid organic cotton denim with no stretch, chain-stitched hems and a button fly.",
+    "materials": [{"name": "denim", "percent": 100, "supplier_id": "SUP-04"}],
+    "attributes": {"fit": "straight", "season": "all-year", "waterproof": false, "warmth": 2},
+    "variants": [
+      {"color": "indigo", "sizes": ["28", "30", "32", "34", "36"]},
+      {"color": "washed black", "sizes": ["30", "32", "34"]}
+    ],
+    "pairs_with": ["TS-1042", "SH-2015", "JK-4020"]
+  },
+  {
+    "id": "TR-5005",
+    "name": "Trailhead Hiking Trousers",
+    "category": "Trousers",
+    "collection": "Trail Autumn",
+    "price_eur": 95,
+    "description": "Hard-wearing walking trousers with articulated knees and a gusseted crotch. The fabric dries within minutes of a shower and resists abrasion from rock and bramble. Zipped thigh pocket fits a map.",
+    "materials": [
+      {"name": "recycled nylon", "percent": 94, "supplier_id": "SUP-06"},
+      {"name": "elastane", "percent": 6, "supplier_id": "SUP-06"}
+    ],
+    "attributes": {"fit": "tapered", "season": "spring-autumn", "waterproof": false, "warmth": 2},
+    "variants": [
+      {"color": "graphite", "sizes": ["28", "30", "32", "34", "36"]},
+      {"color": "khaki", "sizes": ["30", "32", "34"]}
+    ],
+    "pairs_with": ["JK-4001", "JK-4010", "AC-7001"]
+  },
+  {
+    "id": "TR-5010",
+    "name": "Coastline Linen Trousers",
+    "category": "Trousers",
+    "collection": "Coastal Summer",
+    "price_eur": 75,
+    "description": "Loose drawstring trousers for the hottest days of the year. Lightweight flax fabric lets air through and looks better slightly rumpled.",
+    "materials": [{"name": "linen", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "relaxed", "season": "spring-summer", "waterproof": false, "warmth": 1},
+    "variants": [
+      {"color": "sand", "sizes": ["28", "30", "32", "34", "36"]},
+      {"color": "navy", "sizes": ["30", "32", "34"]}
+    ],
+    "pairs_with": ["SH-2010", "TS-1043"]
+  },
+  {
+    "id": "TR-5015",
+    "name": "Summit Thermal Leggings",
+    "category": "Trousers",
+    "collection": "Trail Autumn",
+    "price_eur": 55,
+    "description": "Brushed-back leggings to wear under walking trousers or on their own for a cold morning run. Flat seams prevent chafing under a pack hip belt.",
+    "materials": [
+      {"name": "recycled nylon", "percent": 82, "supplier_id": "SUP-06"},
+      {"name": "elastane", "percent": 18, "supplier_id": "SUP-06"}
+    ],
+    "attributes": {"fit": "slim", "season": "autumn-winter", "waterproof": false, "warmth": 3},
+    "variants": [
+      {"color": "black", "sizes": ["XS", "S", "M", "L", "XL"]}
+    ],
+    "pairs_with": ["KN-3005", "AC-7001"]
+  },
+  {
+    "id": "DR-6001",
+    "name": "Saltwind Linen Dress",
+    "category": "Dresses",
+    "collection": "Coastal Summer",
+    "price_eur": 99,
+    "description": "Sleeveless midi dress with a tie waist and deep side pockets. Cool, loose and easy to throw on over swimwear for the walk back from the beach.",
+    "materials": [{"name": "linen", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "relaxed", "season": "spring-summer", "waterproof": false, "warmth": 1},
+    "variants": [
+      {"color": "terracotta", "sizes": ["XS", "S", "M", "L"]},
+      {"color": "white", "sizes": ["XS", "S", "M", "L"]}
+    ],
+    "pairs_with": ["AC-7008"]
+  },
+  {
+    "id": "DR-6005",
+    "name": "Ember Knit Dress",
+    "category": "Dresses",
+    "collection": "Winter Hearth",
+    "price_eur": 129,
+    "description": "Ribbed knee-length dress with a roll neck. Fine merino keeps you comfortable in a heated office and on the cold cycle home.",
+    "materials": [{"name": "merino wool", "percent": 100, "supplier_id": "SUP-02"}],
+    "attributes": {"fit": "slim", "season": "autumn-winter", "waterproof": false, "warmth": 4},
+    "variants": [
+      {"color": "burgundy", "sizes": ["XS", "S", "M", "L"]},
+      {"color": "charcoal", "sizes": ["XS", "S", "M", "L"]}
+    ],
+    "pairs_with": ["JK-4005"]
+  },
+  {
+    "id": "AC-7001",
+    "name": "Fjord Merino Hiking Socks",
+    "category": "Accessories",
+    "collection": "Trail Autumn",
+    "price_eur": 19,
+    "description": "Cushioned boot socks with a reinforced heel and toe. Merino regulates temperature and keeps feet free of blisters on long days.",
+    "materials": [
+      {"name": "merino wool", "percent": 70, "supplier_id": "SUP-02"},
+      {"name": "recycled nylon", "percent": 30, "supplier_id": "SUP-06"}
+    ],
+    "attributes": {"fit": "regular", "season": "all-year", "waterproof": false, "warmth": 3},
+    "variants": [
+      {"color": "grey marl", "sizes": ["S", "M", "L"]},
+      {"color": "rust", "sizes": ["S", "M", "L"]}
+    ],
+    "pairs_with": ["TR-5005"]
+  },
+  {
+    "id": "AC-7003",
+    "name": "Cairn Cashmere Beanie",
+    "category": "Accessories",
+    "collection": "Winter Hearth",
+    "price_eur": 49,
+    "description": "Double-layer ribbed hat in pure cashmere. Exceptionally soft, light enough to forget you are wearing it, and warm on the bitterest days.",
+    "materials": [{"name": "cashmere", "percent": 100, "supplier_id": "SUP-05"}],
+    "attributes": {"fit": "one size", "season": "autumn-winter", "waterproof": false, "warmth": 4},
+    "variants": [
+      {"color": "charcoal", "sizes": ["ONE"]},
+      {"color": "oatmeal", "sizes": ["ONE"]},
+      {"color": "burgundy", "sizes": ["ONE"]}
+    ],
+    "pairs_with": ["KN-3020", "JK-4005"]
+  },
+  {
+    "id": "AC-7008",
+    "name": "Harbour Canvas Tote",
+    "category": "Accessories",
+    "collection": "City Essentials",
+    "price_eur": 25,
+    "description": "Large shopper in heavy 400 gsm canvas with an inside pocket and handles long enough to carry on the shoulder. Holds a week of groceries or a day at the beach.",
+    "materials": [{"name": "organic cotton", "percent": 100, "supplier_id": "SUP-01"}],
+    "attributes": {"fit": "one size", "season": "all-year", "waterproof": false, "warmth": 0},
+    "variants": [
+      {"color": "natural", "sizes": ["ONE"]},
+      {"color": "navy", "sizes": ["ONE"]}
+    ],
+    "pairs_with": ["DR-6001", "TS-1043"]
+  }
+]

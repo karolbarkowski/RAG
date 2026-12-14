@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG pipeline explorer</title>
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1b19; --muted: #6b675f; --line: #dcd8cf;
+  --accent: #1f3a5f; --soft: #eef1f5;
+  --bm25: #b45309; --vector: #1d4ed8; --both: #6d28d9; --graph: #15803d; --sql: #be185d;
+  --text: #0f766e; --pdf: #b91c1c; --json: #7c3aed; --csv: #ca8a04;
+  --ok: #15803d; --no: #b91c1c; --mark: #fde68a;
+}
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 1rem/1.5 system-ui, "Segoe UI", sans-serif; }
+header { display: flex; align-items: center; gap: 1.25rem; padding: .7rem 1.5rem;
+  background: var(--accent); color: #fff; }
+header h1 { font-size: 1.15rem; margin: 0; font-weight: 600; letter-spacing: .01em; }
+header .tabs { display: flex; gap: .25rem; margin-left: 1rem; }
+header button { font: inherit; color: #fff; background: transparent; border: 1px solid transparent;
+  padding: .35rem .9rem; border-radius: 6px; cursor: pointer; }
+header button:hover { border-color: rgba(255,255,255,.45); }
+header button.on { background: #fff; color: var(--accent); }
+header .zoom { margin-left: auto; display: flex; gap: .25rem; }
+main { max-width: 1500px; margin: 0 auto; padding: 1.2rem 1.5rem 3rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 1rem 1.2rem; margin-bottom: 1rem; }
+h2 { font-size: 1.25rem; margin: 0 0 .2rem; }
+h3 { font-size: 1rem; margin: 1rem 0 .4rem; }
+p.why { color: var(--muted); margin: 0 0 .9rem; max-width: 62rem; }
+.muted { color: var(--muted); }
+.small { font-size: .85rem; }
+code, pre, .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .88em; }
+pre { white-space: pre-wrap; word-break: break-word; margin: 0; }
+button.btn, select, input[type=number], input[type=text] { font: inherit; padding: .45rem .7rem;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+button.btn { cursor: pointer; }
+button.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button.btn:disabled { opacity: .45; cursor: default; }
+
+/* ask bar */
+.ask { display: flex; gap: .6rem; }
+.ask input[type=text] { flex: 1; font-size: 1.1rem; padding: .6rem .8rem; }
+.options { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: .7rem; align-items: center; }
+.options label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.chip { font-size: .85rem; padding: .2rem .65rem; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--soft); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+
+/* diagram */
+#diagram { width: 100%; height: auto; display: block; }
+#diagram .node rect { fill: #fff; stroke: #9aa3ad; stroke-width: 1.5; rx: 8; }
+#diagram .node text { font-size: 15px; fill: var(--ink); pointer-events: none; }
+#diagram .node text.sub { font-size: 12px; fill: var(--muted); }
+#diagram .node { cursor: pointer; }
+#diagram .node.off rect { fill: #f1efea; stroke: #d5d1c7; stroke-dasharray: 4 3; }
+#diagram .node.off text { fill: #a8a399; }
+#diagram .node.done rect { fill: #e8f0e9; stroke: #6b9a73; }
+#diagram .node.cur rect { fill: #fff7d6; stroke: #b7791f; stroke-width: 3; }
+#diagram .edge { fill: none; stroke: #b9b4a8; stroke-width: 1.6; }
+#diagram .edge.live { stroke: #4b6b8a; stroke-width: 2.2; }
+#diagram .edge.off { stroke-dasharray: 4 4; stroke: #d8d4ca; }
+.stepper { display: flex; align-items: center; gap: .6rem; margin-top: .4rem; }
+.stepper .count { color: var(--muted); font-size: .9rem; }
+
+/* generic rows */
+.tokens { display: flex; flex-wrap: wrap; gap: .5rem; }
+.tok { border: 1px solid var(--line); border-radius: 8px; padding: .3rem .6rem; text-align: center;
+  background: #fff; min-width: 3.2rem; }
+.tok .w { font-size: 1.05rem; }
+.tok .t { font-size: .8rem; color: var(--bm25); font-family: ui-monospace, Consolas, monospace; }
+.tok.stop { background: #f1efea; }
+.tok.stop .w { text-decoration: line-through; color: #a8a399; }
+.tok .t.unknown { color: #a8a399; text-decoration: line-through; }
+.badge { display: inline-block; font-size: .78rem; padding: .08rem .5rem; border-radius: 999px;
+  color: #fff; background: var(--muted); vertical-align: middle; white-space: nowrap; }
+.badge.bm25 { background: var(--bm25); } .badge.vector { background: var(--vector); }
+.badge.both { background: var(--both); } .badge.graph { background: var(--graph); }
+.badge.sql { background: var(--sql); } .badge.ok { background: var(--ok); } .badge.no { background: var(--no); }
+.badge.text { background: var(--text); } .badge.pdf { background: var(--pdf); }
+.badge.json { background: var(--json); } .badge.csv { background: var(--csv); }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.hit { display: grid; grid-template-columns: 2.2rem 9rem 1fr; gap: .2rem .8rem; padding: .5rem 0;
+  border-bottom: 1px solid var(--line); align-items: start; }
+.hit .rank { font-weight: 700; color: var(--muted); }
+.bar { height: .55rem; border-radius: 3px; background: var(--accent); min-width: 2px; }
+.bar.bm25 { background: var(--bm25); } .bar.vector { background: var(--vector); }
+.clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  cursor: pointer; }
+.clip.open { display: block; white-space: pre-line; }
+mark { background: var(--mark); padding: 0 .1em; border-radius: 2px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.verdict { font-size: 1.1rem; padding: .6rem .9rem; border-radius: 8px; background: var(--soft);
+  border-left: 5px solid var(--accent); margin: .8rem 0; }
+.verdict.no { border-left-color: var(--no); background: #fbeeee; }
+.verdict.ok { border-left-color: var(--ok); background: #edf6ee; }
+.side h3 { margin-top: 0; }
+.ex { display: grid; grid-template-columns: 1fr 9rem 3rem; gap: .6rem; align-items: center; padding: .25rem 0; }
+
+/* rerank */
+.rr { display: grid; grid-template-columns: 22rem 1fr 12rem; gap: .8rem; align-items: center; padding: .22rem 0; }
+.rr .track { position: relative; height: 1.1rem; background: #f1efea; border-radius: 4px; }
+.rr .fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 4px; background: var(--ok); }
+.rr.cut .fill { background: #c9c4b8; } .rr.late .fill { background: #8fb996; }
+.rr .cutline { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--no); }
+.rr.cut .name, .rr.cut .state { color: #a8a399; }
+.rr .name, .rr .state { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* context + prompt */
+.budget { display: flex; height: 2.2rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  background: repeating-linear-gradient(45deg, #f6f5f1, #f6f5f1 6px, #ece9e1 6px, #ece9e1 12px); }
+.budget div { color: #fff; font-size: .8rem; display: flex; align-items: center; justify-content: center;
+  border-right: 2px solid #fff; overflow: hidden; white-space: nowrap; }
+.o-bm25 { background: var(--bm25); } .o-vector { background: var(--vector); } .o-both { background: var(--both); }
+.o-graph { background: var(--graph); } .o-sql { background: var(--sql); }
+.prompt { border: 1px solid var(--line); border-radius: 8px; padding: .8rem 1rem; background: #fff;
+  font-family: ui-monospace, Consolas, monospace; font-size: .85rem; white-space: pre-wrap; word-break: break-word; }
+.prompt span.instruction { background: #e5e7eb; }
+.prompt span.question { background: var(--mark); font-weight: 600; }
+.prompt span.context { display: block; border-left: 5px solid; padding: .3rem .6rem; margin: 0; }
+.prompt span.context.o-bm25 { border-color: var(--bm25); background: #fdf3e7; }
+.prompt span.context.o-vector { border-color: var(--vector); background: #eaf0fe; }
+.prompt span.context.o-both { border-color: var(--both); background: #f1ebfd; }
+.prompt span.context.o-graph { border-color: var(--graph); background: #eaf6ed; }
+.prompt span.context.o-sql { border-color: var(--sql); background: #fcebf3; }
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0; font-size: .85rem; }
+.legend i { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .3rem; vertical-align: -1px; }
+svg text { font-family: system-ui, "Segoe UI", sans-serif; }
+
+/* ingestion */
+.ingest { display: grid; grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem; align-items: start; }
+.files div.f { padding: .35rem .5rem; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; gap: .5rem; }
+.files div.f:hover { background: var(--soft); }
+.files div.f.on { background: var(--accent); color: #fff; }
+.doc { border: 1px solid var(--line); border-radius: 8px; padding: .45rem .6rem; margin-bottom: .45rem; cursor: pointer; background: #fff; }
+.doc.on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent) inset; }
+.scroll { max-height: 34rem; overflow: auto; padding-right: .3rem; }
+.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-bottom: .5rem; }
+.controls input[type=number] { width: 5rem; }
+.chunk { border-radius: 8px; padding: .5rem .7rem; margin-bottom: .45rem; border: 1px solid var(--line); white-space: pre-wrap; font-size: .9rem; }
+.chunk:nth-child(odd) { background: #eef4fb; } .chunk:nth-child(even) { background: #fdf6e9; }
+.chunk .head { font-size: .78rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: .2rem; }
+.chunk .ov { background: #f9c8d4; border-radius: 2px; }
+.hd { background: #cfe9d6; border-radius: 2px; font-weight: 600; }
+#diagram text.time { font-size: 11px; fill: #6b675f; }
+.sizes { display: flex; gap: 2px; align-items: flex-end; height: 3rem; margin-bottom: .5rem; }
+.sizes div { flex: 1; background: var(--accent); min-width: 2px; max-width: 28px; border-radius: 2px 2px 0 0; }
+.hidden { display: none !important; }
+@media (max-width: 1000px) { .two, .lab, .ingest { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>RAG pipeline explorer</h1>
+  <div class="tabs">
+    <button id="tab-ingest">1 · Ingestion: files → chunks</button>
+    <button id="tab-query" class="on">2 · Query: prompt → augmented prompt</button>
+  </div>
+  <div class="zoom"><button id="smaller" title="Smaller text">A−</button><button id="bigger" title="Larger text">A+</button></div>
+</header>
+
+<main id="view-query">
+  <div class="panel">
+    <div class="ask">
+      <input id="prompt" type="text" placeholder="Type a prompt, e.g. how long do I have to return an item?" autocomplete="off">
+      <button class="btn primary" id="run">Run</button>
+    </div>
+    <div class="options">
+      <label><input type="checkbox" id="opt-gate" checked> gate</label>
+      <label><input type="checkbox" id="opt-rerank" checked> reranker</label>
+      <label title="Remove chunks that contain instructions aimed at the model"><input type="checkbox" id="opt-guard" checked> injection guard</label>
+      <label title="Remove chunks that repeat what is already in the context"><input type="checkbox" id="opt-diversity" checked> duplicate filter</label>
+      <label class="muted">audience <select id="opt-audience"><option value="staff">staff (sees everything)</option><option value="public">public (no customer or order data)</option></select></label>
+      <span class="muted">retrievers:</span>
+      <label><input type="checkbox" class="opt-r" value="bm25" checked> BM25</label>
+      <label><input type="checkbox" class="opt-r" value="vector" checked> vector</label>
+      <label><input type="checkbox" class="opt-r" value="graph" checked> graph</label>
+      <label><input type="checkbox" class="opt-r" value="sql" checked> SQL</label>
+    </div>
+    <div class="chips" id="examples"></div>
+  </div>
+
+  <div class="panel hidden" id="flow">
+    <svg id="diagram" viewBox="0 0 1250 286" role="img" aria-label="Pipeline stages"></svg>
+    <div class="stepper">
+      <button class="btn" id="prev">◀ Back</button>
+      <button class="btn primary" id="next">Next step ▶</button>
+      <span class="count" id="count"></span>
+      <span class="muted small">Click a box, or use the ← → keys. The time each stage took is under its box.</span>
+      <span class="count" id="total" style="margin-left:auto"></span>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="stage"></div>
+  <div class="panel" id="hint"><span class="muted">Run a prompt to see what each stage of the pipeline does with it. Nothing is sent to an LLM: the output is the prompt an LLM would receive.</span></div>
+</main>
+
+<main id="view-ingest" class="hidden">
+  <div class="panel">
+    <h2>From files to chunks</h2>
+    <p class="why">Every file goes through two steps before anything can be searched. A <b>loader</b> that knows the file format turns it into Documents. A <b>chunker</b> splits each Document into the pieces that are indexed and retrieved. Pick a file, then a Document, and compare two chunking strategies side by side.</p>
+    <div class="ingest">
+      <div>
+        <h3>Files</h3>
+        <div class="files" id="files"></div>
+      </div>
+      <div>
+        <h3 id="docs-title">Documents</h3>
+        <p class="muted small" id="loader-note"></p>
+        <details id="raw-box"><summary>Raw file</summary><pre class="scroll small" id="raw"></pre></details>
+        <div class="scroll" id="docs" style="margin-top:.5rem"></div>
+      </div>
+      <div>
+        <h3>Chunks of the selected Document</h3>
+        <div class="lab">
+          <div id="lab-a"></div>
+          <div id="lab-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n, d = 2) => Number(n).toFixed(d);
+const shortId = (id) => id.replace(/^[a-z]+\//, "").replace(/^(.*:.*)#0$/, "$1");
+async function api(path, body) {
+  const response = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+function marked(text, spans) {
+  let out = "", at = 0;
+  for (const [start, end] of spans) { out += esc(text.slice(at, start)) + "<mark>" + esc(text.slice(start, end)) + "</mark>"; at = end; }
+  return out + esc(text.slice(at));
+}
+const clip = (html) => `<div class="clip" onclick="this.classList.toggle('open')" title="Click to expand">${html}</div>`;
+
+/* ---------- tabs and zoom ---------- */
+function show(tab) {
+  $("view-query").classList.toggle("hidden", tab !== "query");
+  $("view-ingest").classList.toggle("hidden", tab !== "ingest");
+  $("tab-query").classList.toggle("on", tab === "query");
+  $("tab-ingest").classList.toggle("on", tab === "ingest");
+  if (tab === "ingest" && !ingest.loaded) loadFiles();
+}
+$("tab-query").onclick = () => show("query");
+$("tab-ingest").onclick = () => show("ingest");
+let zoom = 16;
+const setZoom = (d) => { zoom = Math.max(12, Math.min(26, zoom + d)); document.documentElement.style.fontSize = zoom + "px"; };
+$("bigger").onclick = () => setZoom(2);
+$("smaller").onclick = () => setZoom(-2);
+
+/* ---------- query view ---------- */
+const EXAMPLES = [
+  "how long do I have to return an item?",
+  "something warm for a rainy hike",
+  "TS-1042",
+  "which products use fabric from Norway?",
+  "how many TS-1042 are in stock?",
+  "which knitwear sells best?",
+  "what should I wear with the Tundra parka?",
+  "PostNL",
+  "hello, how are you?",
+  "thanks for the Tundra parka!",
+  "what do customers say about the Stormline rain shell?",
+  "what's the status of ORD-10064?",
+  "who won the world cup in 2010?",
+];
+$("examples").innerHTML = EXAMPLES.map((e) => `<span class="chip">${esc(e)}</span>`).join("");
+$("examples").onclick = (event) => {
+  if (event.target.classList.contains("chip")) { $("prompt").value = event.target.textContent; run(); }
+};
+
+const STAGES = [
+  { key: "prompt", title: "Prompt", x: 6, y: 105 },
+  { key: "router", title: "Router", x: 156, y: 105 },
+  { key: "gate", title: "Gate", x: 306, y: 105 },
+  { key: "bm25", title: "BM25", x: 466, y: 10 },
+  { key: "vector", title: "Vector search", x: 466, y: 75 },
+  { key: "fusion", title: "Rank fusion", x: 626, y: 42 },
+  { key: "rerank", title: "Reranker", x: 786, y: 42 },
+  { key: "graph", title: "Knowledge graph", x: 466, y: 150 },
+  { key: "sql", title: "SQL", x: 466, y: 215 },
+  { key: "context", title: "Context", x: 946, y: 105 },
+  { key: "output", title: "Augmented prompt", x: 1106, y: 105 },
+];
+const EDGES = [["prompt", "router"], ["router", "gate"], ["gate", "bm25"], ["gate", "vector"], ["gate", "graph"],
+  ["gate", "sql"], ["bm25", "fusion"], ["vector", "fusion"], ["fusion", "rerank"], ["rerank", "context"],
+  ["graph", "context"], ["sql", "context"], ["context", "output"]];
+const W = 138, H = 50;
+let trace = null, mapData = null, step = 0;
+
+function status(t) {
+  const facts = (name) => t.facts.filter((f) => f.retriever === name).length;
+  const ran = (name) => name in t.retrievers;
+  const kept = t.fused.filter((f) => f.final_rank).length;
+  const blocked = t.stopped_by_gate;
+  return {
+    prompt: { sub: `${t.words.length} words`, on: true },
+    router: { sub: t.entities.length ? `${t.entities.length} entit${t.entities.length > 1 ? "ies" : "y"} found` : "no entities", on: true },
+    gate: { sub: !t.gate ? "switched off" : t.gate.retrieve ? "retrieve" : t.gate.overridden ? "skip, overridden" : "skip retrieval", on: !!t.gate },
+    bm25: { sub: ran("bm25") ? `${t.retrievers.bm25.length} candidates` : "not run", on: ran("bm25") },
+    vector: { sub: ran("vector") ? `${t.retrievers.vector.length} candidates` : "not run", on: ran("vector") },
+    fusion: { sub: t.fused.length ? `${t.fused.length} merged` : "nothing to merge", on: t.fused.length > 0 },
+    rerank: { sub: t.reranked ? `kept ${kept} of ${t.reranked}` : "not run", on: t.reranked > 0 },
+    graph: { sub: "graph" in t.route.structured && !blocked ? `${facts("graph")} fact(s)` : "not needed", on: "graph" in t.route.structured && !blocked },
+    sql: { sub: "sql" in t.route.structured && !blocked ? `${facts("sql")} fact(s)` : "not needed", on: "sql" in t.route.structured && !blocked },
+    context: { sub: (t.context.length ? `${t.context.length} items` : "empty") + (t.removed.length ? `, ${t.removed.length} removed` : ""), on: t.context.length > 0 || t.removed.length > 0 },
+    output: { sub: t.changed ? "context attached" : "unchanged", on: true },
+  };
+}
+
+// Which measured laps belong to which box of the diagram.
+const TIMED = { router: ["router"], gate: ["gate"], bm25: ["bm25"], vector: ["vector"], fusion: ["fusion"], rerank: ["rerank"],
+  graph: ["graph"], sql: ["sql"], context: ["guard", "duplicates"], output: ["assembly"] };
+function stageTime(t, key) {
+  const laps = (TIMED[key] || []).filter((lap) => lap in t.timings);
+  return laps.length ? laps.reduce((a, lap) => a + t.timings[lap], 0) : null;
+}
+const ms = (v) => v >= 100 ? `${Math.round(v)} ms` : v >= 1 ? `${v.toFixed(1)} ms` : `${v.toFixed(2)} ms`;
+
+function drawDiagram() {
+  const st = status(trace), at = Object.fromEntries(STAGES.map((s) => [s.key, s]));
+  let svg = "";
+  for (const [a, b] of EDGES) {
+    const A = at[a], B = at[b], x1 = A.x + W, y1 = A.y + H / 2, x2 = B.x, y2 = B.y + H / 2, mid = (x1 + x2) / 2;
+    const live = st[a].on && st[b].on && !(trace.stopped_by_gate && a !== "prompt" && a !== "router");
+    svg += `<path class="edge ${live ? "live" : "off"}" d="M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}"/>`;
+  }
+  STAGES.forEach((s, i) => {
+    const cls = i === step ? "cur" : !st[s.key].on ? "off" : i < step ? "done" : "";
+    svg += `<g class="node ${cls}" data-i="${i}"><rect x="${s.x}" y="${s.y}" width="${W}" height="${H}"/>` +
+      `<text x="${s.x + W / 2}" y="${s.y + 21}" text-anchor="middle" font-weight="600">${s.title}</text>` +
+      `<text class="sub" x="${s.x + W / 2}" y="${s.y + 39}" text-anchor="middle">${esc(st[s.key].sub)}</text></g>`;
+    const time = stageTime(trace, s.key);
+    if (time !== null && st[s.key].on) svg += `<text class="time" x="${s.x + W / 2}" y="${s.y + H + 12}" text-anchor="middle">${ms(time)}</text>`;
+  });
+  $("diagram").innerHTML = svg;
+  $("count").textContent = `Step ${step + 1} of ${STAGES.length}: ${STAGES[step].title}`;
+  $("total").textContent = `Whole pipeline: ${ms(Object.values(trace.timings).reduce((a, b) => a + b, 0))}`;
+  $("prev").disabled = step === 0;
+  $("next").disabled = step === STAGES.length - 1;
+}
+$("diagram").onclick = (event) => { const node = event.target.closest(".node"); if (node) go(+node.dataset.i); };
+function go(i) { step = Math.max(0, Math.min(STAGES.length - 1, i)); drawDiagram(); drawStage(); }
+$("prev").onclick = () => go(step - 1);
+$("next").onclick = () => go(step + 1);
+document.addEventListener("keydown", (event) => {
+  if (!trace || event.target.tagName === "INPUT" || event.target.tagName === "SELECT") return;
+  if (event.key === "ArrowRight") go(step + 1);
+  if (event.key === "ArrowLeft") go(step - 1);
+});
+
+async function run() {
+  const prompt = $("prompt").value.trim();
+  if (!prompt) return;
+  const only = [...document.querySelectorAll(".opt-r")].filter((c) => c.checked).map((c) => c.value);
+  $("run").disabled = true; $("run").textContent = "Running…";
+  try {
+    trace = await api("/api/trace", { prompt, gate: $("opt-gate").checked, rerank: $("opt-rerank").checked, guard: $("opt-guard").checked, diversity: $("opt-diversity").checked, audience: $("opt-audience").value, only: only.length === 4 ? null : only });
+    if (!mapData) mapData = await api("/api/map");
+    $("flow").classList.remove("hidden"); $("stage").classList.remove("hidden"); $("hint").classList.add("hidden");
+    go(0);
+  } catch (error) {
+    $("hint").classList.remove("hidden"); $("hint").innerHTML = `<b>Error:</b> ${esc(error.message)}`;
+  } finally { $("run").disabled = false; $("run").textContent = "Run"; }
+}
+$("run").onclick = run;
+$("prompt").addEventListener("keydown", (event) => { if (event.key === "Enter") run(); });
+
+const notRun = (what, why) => `<div class="verdict">${what} did not run for this prompt. ${why}</div>`;
+const gateStopped = () => notRun("This stage", "The gate decided the prompt needs no company knowledge, so the pipeline stopped there.");
+
+const RENDER = {
+  prompt(t) {
+    const toks = t.words.map((w) => {
+      const stop = w.tokens.length === 0;
+      const ts = stop ? '<span class="t">stopword</span>' : w.tokens.map((tok, i) => `<span class="t ${w.known[i] ? "" : "unknown"}" title="${w.known[i] ? "" : "not in the corpus vocabulary"}">${esc(tok)}</span>`).join("<br>");
+      return `<div class="tok ${stop ? "stop" : ""}"><div class="w">${esc(w.word)}</div>${ts}</div>`;
+    }).join("");
+    return `<h2>The prompt, as the pipeline reads it</h2>
+      <p class="why">Keyword search does not see sentences. It sees <b>tokens</b>: lowercased words with common words removed and endings stripped, so that "returning" matches "return". A token crossed out below does not occur anywhere in the corpus and cannot match.</p>
+      <div class="tokens">${toks}</div>
+      <h3>The same prompt for vector search</h3>
+      <p class="muted">Vector search uses the whole sentence instead: the embedding model <code>${esc(t.settings.embedding_model)}</code> turns it into a list of 384 numbers that stands for its meaning.</p>`;
+  },
+  router(t) {
+    const ents = t.entities.length ? t.entities.map((e) => `<span class="badge ok">${esc(e.type)}</span> ${esc(e.name)} <span class="muted mono">${esc(e.id)}</span>`).join("<br>") : '<span class="muted">The prompt names nothing from the catalog.</span>';
+    const row = (name, runs, why) => `<tr><td><span class="badge ${name}">${name}</span></td><td>${runs ? '<span class="badge ok">runs</span>' : '<span class="badge">not needed</span>'}</td><td>${esc(why)}</td></tr>`;
+    const all = ["bm25", "vector", "graph", "sql"].map((n) => t.route.text.includes(n) ? row(n, true, "text search always runs; the reranker filters its results")
+      : n in t.route.structured ? row(n, true, t.route.structured[n])
+      : t.route.skipped.includes(n) ? row(n, false, n === "graph" ? "the prompt names no catalog entity to start from" : (t.excluded.length ? "no template that this audience may use matches the prompt" : "the prompt matches none of the SQL question templates"))
+      : row(n, false, "switched off for this run")).join("");
+    return `<h2>Router: which retrievers does this prompt need?</h2>
+      <p class="why">A dictionary of product names, SKUs, suppliers, materials and countries is matched against the prompt. What it finds decides whether the knowledge graph and the SQL database have anything to answer. This is rule-based: no model is involved.</p>
+      ${t.excluded.length ? `<div class="verdict no"><b>Audience: ${esc(t.audience)}.</b> Closed for this run: ${t.excluded.map((f) => `<span class="mono">${esc(f)}</span>`).join(", ")}. Text search skips their chunks, their records are not recognised as entities, and the SQL templates that read those tables are not available.</div>` : ""}
+      <h3>Catalog entities found in the prompt</h3><div>${ents}</div>
+      <h3>Decision</h3><table><tr><th>retriever</th><th></th><th>why</th></tr>${all}</table>`;
+  },
+  gate(t) {
+    const g = t.gate;
+    if (!g) return `<h2>Gate: does this prompt need retrieval at all?</h2>${notRun("The gate", "It is switched off, so the pipeline always retrieves.")}`;
+    const side = (name, title, score) => `<div class="side"><h3>${title} <span class="muted">score ${fmt(score)}</span></h3>` +
+      g.neighbours[name].map((n) => `<div class="ex"><span>"${esc(n.text)}"</span><div class="bar" style="width:${Math.max(2, n.similarity * 100)}%"></div><span class="mono">${fmt(n.similarity)}</span></div>`).join("") + "</div>";
+    const diff = g.skip_score - g.retrieve_score;
+    const verdict = g.retrieve ? `<div class="verdict ok"><b>Retrieve.</b> skip − retrieve = ${fmt(diff)}, which is not above the margin of ${g.margin}.</div>`
+      : g.overridden ? `<div class="verdict"><b>Skip, but overridden.</b> skip − retrieve = ${fmt(diff)} is above the margin of ${g.margin}, but the prompt names a catalog entity, so retrieval runs anyway.</div>`
+      : `<div class="verdict no"><b>Skip retrieval.</b> skip − retrieve = ${fmt(diff)}, above the margin of ${g.margin}. The prompt is passed through unchanged and nothing else runs.</div>`;
+    return `<h2>Gate: does this prompt need retrieval at all?</h2>
+      <p class="why">The prompt is embedded and compared with two small lists of example prompts. Each side's score is the average similarity of its three closest examples. The gate skips retrieval only when the "no retrieval" side wins by a clear margin, because attaching unneeded context costs little and withholding needed context gives a wrong answer.</p>
+      <div class="two">${side("retrieve", "Closest examples that need company knowledge", g.retrieve_score)}${side("skip", "Closest examples that do not", g.skip_score)}</div>${verdict}`;
+  },
+  bm25(t) {
+    const hits = t.retrievers.bm25;
+    if (!hits) return `<h2>BM25: keyword search</h2>${t.stopped_by_gate ? gateStopped() : notRun("BM25", "It is switched off.")}`;
+    const top = Math.max(...hits.map((h) => h.score), 1e-9);
+    const rows = hits.slice(0, 10).map((h) => `<div class="hit"><div class="rank">#${h.rank}</div>
+      <div><div class="bar bm25" style="width:${100 * h.score / top}%"></div><span class="mono small">${fmt(h.score)}</span></div>
+      <div><span class="badge ${h.format}">${h.format}</span> <span class="mono small">${esc(shortId(h.id))}</span>${clip(marked(h.text, h.spans))}</div></div>`).join("");
+    return `<h2>BM25: keyword search (sparse retrieval)</h2>
+      <p class="why">BM25 scores a chunk by the prompt tokens it contains. A token that is rare in the corpus counts for more than a common one, and a short chunk beats a long one with the same matches. The matched words are highlighted. It is exact and fast, and blind to meaning: no shared word, no match.</p>
+      ${hits.length ? rows : '<div class="verdict">No chunk shares a token with the prompt.</div>'}
+      <p class="muted small">Showing the best ${Math.min(10, hits.length)} of ${hits.length} candidates passed on to fusion.</p>`;
+  },
+  vector(t) {
+    const hits = t.retrievers.vector;
+    if (!hits) return `<h2>Vector search</h2>${t.stopped_by_gate ? gateStopped() : notRun("Vector search", "It is switched off.")}`;
+    const rows = hits.slice(0, 10).map((h) => `<div class="hit"><div class="rank">#${h.rank}</div>
+      <div><div class="bar vector" style="width:${Math.max(2, 100 * h.score)}%"></div><span class="mono small">${fmt(h.score, 3)}</span></div>
+      <div><span class="badge ${h.format}">${h.format}</span> <span class="mono small">${esc(shortId(h.id))}</span>${clip(esc(h.text))}</div></div>`).join("");
+    return `<h2>Vector search: search by meaning (dense retrieval)</h2>
+      <p class="why">Every chunk was turned into a vector when the index was built. The prompt is turned into a vector the same way, and the chunks whose vectors point in the most similar direction win (cosine similarity, 1 = identical). It finds "jumper" for "sweater", and it always returns something, relevant or not.</p>
+      <div class="two"><div>${embeddingMap(t, hits)}</div><div>${rows}</div></div>`;
+  },
+  fusion(t) {
+    if (!t.fused.length) return `<h2>Rank fusion</h2>${t.stopped_by_gate ? gateStopped() : notRun("Fusion", "No text retriever returned anything.")}`;
+    const names = Object.keys(t.retrievers), best = t.fused[0], k = t.settings.rrf_k;
+    const sum = names.filter((n) => n in best.ranks).map((n) => `1/(${k}+${best.ranks[n]})`).join(" + ");
+    return `<h2>Rank fusion: merging the two lists</h2>
+      <p class="why">BM25 scores and cosine similarities are on different scales and cannot be added. Reciprocal Rank Fusion ignores the scores and uses only each chunk's position: every list gives a chunk 1 / (${k} + rank) points. A chunk found by both lists, or near the top of one, comes out ahead.</p>
+      ${slopeChart(t)}
+      <div class="verdict">Top result <span class="mono">${esc(shortId(best.id))}</span>: ${sum} = <b>${fmt(best.fused_score, 4)}</b></div>
+      <div class="legend"><span><i style="background:var(--both)"></i>found by both</span><span><i style="background:var(--bm25)"></i>BM25 only</span><span><i style="background:var(--vector)"></i>vector only</span></div>`;
+  },
+  rerank(t) {
+    if (!t.reranked) return `<h2>Reranker</h2>${t.stopped_by_gate ? gateStopped() : notRun("The reranker", t.fused.length ? "It is switched off, so the fused order is used as it is." : "There were no candidates to score.")}`;
+    const scored = t.fused.filter((f) => f.rerank_score !== null).sort((a, b) => b.rerank_score - a.rerank_score);
+    const cut = t.settings.rerank_min_score;
+    const lo = Math.min(cut, ...scored.map((f) => f.rerank_score)), hi = Math.max(cut, ...scored.map((f) => f.rerank_score));
+    const span = (hi - lo) || 1, pos = (v) => 3 + 97 * (v - lo) / span;
+    const rows = scored.map((f) => {
+      const state = f.rerank_score < cut ? "cut" : f.final_rank ? "" : "late";
+      const label = state === "cut" ? "below the cut-off" : state === "late" ? `beyond top ${t.settings.top_k}` : `kept as #${f.final_rank}`;
+      return `<div class="rr ${state}"><div class="name" title="${esc(f.text.slice(0, 300))}"><span class="muted small">fused #${f.fused_rank}</span> <span class="mono small">${esc(shortId(f.id))}</span></div>
+        <div class="track"><div class="fill" style="width:${pos(f.rerank_score)}%"></div><div class="cutline" style="left:${pos(cut)}%"></div></div>
+        <div class="state small"><span class="mono">${fmt(f.rerank_score)}</span> ${label}</div></div>`;
+    }).join("");
+    return `<h2>Reranker: a second, careful look</h2>
+      <p class="why">The retrievers judged the prompt and each chunk separately. A cross-encoder (<code>${esc(t.settings.rerank_model)}</code>) reads the prompt and one chunk <b>together</b> and gives the pair one relevance score. That is too slow for the whole corpus, so it only scores the ${t.settings.rerank_candidates} best fused candidates. Its scores are comparable between prompts, so a fixed cut-off (red line, ${cut}) can reject chunks that are simply not relevant.</p>
+      ${rows}`;
+  },
+  graph(t) { return factStage(t, "graph", "Knowledge graph: following relations", "The catalog is stored as things (products, materials, suppliers, countries) and the relations between them. Retrieval starts at the entity the prompt names and walks outwards. That answers questions whose answer is spread over several records, such as country → supplier → product, which no single text chunk contains."); },
+  sql(t) { return factStage(t, "sql", "SQL: counting, summing, sorting", "Text search can find a row, but it cannot count rows or add them up. The orders, inventory and reviews are also loaded into a SQLite database. A prompt that matches one of a fixed set of question templates is answered by running the query shown below. The templates are rules, not a model writing SQL."); },
+  context(t) {
+    const removed = removedTable(t);
+    if (!t.context.length) return `<h2>Context assembly</h2><div class="verdict">${t.stopped_by_gate ? "The gate stopped the pipeline, so there is no context." : "Nothing survived: no fact was found and no chunk was relevant enough. The prompt is passed through unchanged."}</div>${removed}`;
+    const max = t.settings.max_words, used = t.context.reduce((a, c) => a + c.words, 0);
+    const bar = t.context.map((c) => `<div class="o-${c.origin}" style="width:${100 * c.words / max}%" title="${esc(c.id)}">[${c.n}] ${c.words}</div>`).join("");
+    const rows = t.context.map((c) => `<tr><td>[${c.n}]</td><td><span class="badge ${c.origin}">${c.origin === "both" ? "bm25 + vector" : c.origin}</span></td><td class="mono small">${esc(c.id)}</td><td>${c.words}</td><td>${clip(esc(c.text))}</td></tr>`).join("");
+    const over = t.over_budget.length ? `<p class="muted">Left out because it did not fit the budget: ${t.over_budget.map((id) => `<span class="mono">${esc(shortId(id))}</span>`).join(", ")}</p>` : "";
+    return `<h2>Context assembly: what goes into the prompt</h2>
+      <p class="why">Facts from the graph and SQL go first, because they were computed for exactly what the prompt names. The best text chunks follow in rank order. Items are added while they fit a budget of ${max} words; an LLM's attention and your token bill are both limited.</p>
+      <div class="budget">${bar}</div><p class="muted small">${used} of ${max} words used</p>
+      <table><tr><th></th><th>from</th><th>source</th><th>words</th><th>text</th></tr>${rows}</table>${over}${removed}`;
+  },
+  output(t) {
+    const out = t.parts.map((p) => `<span class="${p.kind} ${p.origin ? "o-" + p.origin : ""}">${esc(p.text)}</span>`).join("");
+    const legend = t.changed ? `<div class="legend"><span><i style="background:#e5e7eb"></i>instruction</span><span><i style="background:var(--graph)"></i>graph fact</span><span><i style="background:var(--sql)"></i>SQL fact</span><span><i style="background:var(--both)"></i>chunk found by both searches</span><span><i style="background:var(--bm25)"></i>BM25 only</span><span><i style="background:var(--vector)"></i>vector only</span><span><i style="background:var(--mark)"></i>the original prompt</span></div>` : "";
+    return `<h2>The augmented prompt</h2>
+      <p class="why">${t.changed ? "This is the whole point of RAG: the user's prompt is unchanged, but it now arrives together with the passages that answer it and an instruction to use them. This text is what would be sent to the LLM." : "Nothing was attached, so the LLM would receive the prompt exactly as the user typed it."}</p>
+      <div class="two"><div><h3>What the user typed</h3><div class="prompt"><span class="question">${esc(t.query)}</span></div></div>
+      <div><h3>What the LLM would receive</h3>${legend}<div class="prompt">${out}</div></div></div>${timeChart(t)}`;
+  },
+};
+
+function removedTable(t) {
+  if (!t.removed.length) return "";
+  const rows = t.removed.map((r) => `<tr><td><span class="badge ${r.reason === "injection" ? "no" : ""}">${r.reason === "injection" ? "injection guard" : "duplicate filter"}</span></td>
+    <td class="mono small">${esc(shortId(r.id))}</td>
+    <td>${r.reason === "injection" ? "contains an instruction aimed at the model (highlighted)" : `${Math.round(100 * r.overlap)}% of its words are already in <span class="mono small">${esc(shortId(r.detail))}</span> (limit ${Math.round(100 * t.settings.diversity_threshold)}%)`}</td>
+    <td>${clip(marked(r.text, r.spans))}</td></tr>`).join("");
+  return `<h3>Relevant, but kept out of the prompt</h3>
+    <p class="muted">Two filters run after the reranker. The <b>injection guard</b> removes text that tries to give the model orders: whatever is retrieved becomes part of the prompt, so anyone who can write a review can try to talk to the model. The <b>duplicate filter</b> removes a chunk that repeats what the context already says, and gives its place to the next candidate.</p>
+    <table><tr><th>removed by</th><th>source</th><th>why</th><th>text</th></tr>${rows}</table>`;
+}
+
+function timeChart(t) {
+  const laps = Object.entries(t.timings), total = laps.reduce((a, [, v]) => a + v, 0), top = Math.max(...laps.map(([, v]) => v), 1e-9);
+  const name = { duplicates: "duplicate filter", guard: "injection guard", rerank: "reranker", vector: "vector search", bm25: "BM25", sql: "SQL", graph: "knowledge graph", fusion: "rank fusion", assembly: "prompt assembly" };
+  const rows = laps.map(([lap, v]) => `<div class="rr"><div class="name">${name[lap] || lap}</div><div class="track"><div class="fill" style="width:${Math.max(0.5, 100 * v / top)}%"></div></div><div class="state small"><span class="mono">${ms(v)}</span> ${Math.round(100 * v / total)}%</div></div>`).join("");
+  return `<h3>Where the time went <span class="muted">(${ms(total)} in total, on this computer's CPU)</span></h3>
+    <p class="muted">The stages that run a neural network (gate, vector search, reranker) take nearly all of it. Keyword search, the graph and SQL are close to free. The reranker reads every candidate together with the prompt, which is why it only gets ${t.settings.rerank_candidates} of them.</p>${rows}`;
+}
+
+function factStage(t, name, title, why) {
+  const facts = t.facts.filter((f) => f.retriever === name);
+  let body;
+  if (t.stopped_by_gate) body = gateStopped();
+  else if (!(name in t.route.structured)) body = notRun(name === "graph" ? "The knowledge graph" : "SQL", t.route.skipped.includes(name) ? (name === "graph" ? "The prompt names no catalog entity to start from." : "The prompt matches none of the question templates.") : "It is switched off.");
+  else body = `<div class="verdict ok">Runs because the prompt ${esc(t.route.structured[name])}.</div>` + facts.map((f) => `
+    <div class="two" style="margin-top:1rem"><div>${f.graph ? graphDrawing(f.graph) : f.sql.length ? "<h3>Query that was run</h3>" + f.sql.map((q) => `<pre class="prompt" style="margin-bottom:.5rem">${esc(q)}</pre>`).join("") : ""}</div>
+    <div><h3>Fact added to the context <span class="mono small muted">${esc(f.id)}</span></h3><pre class="prompt">${esc(f.text)}</pre></div></div>`).join("");
+  return `<h2>${title}</h2><p class="why">${why}</p>${body}`;
+}
+
+function embeddingMap(t, hits) {
+  if (!mapData || !mapData.points.length || !t.query_point) return "";
+  const Wd = 560, Hd = 430, pad = 22, pts = mapData.points, q = t.query_point;
+  const xs = pts.map((p) => p.x).concat(q[0]), ys = pts.map((p) => p.y).concat(q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const sx = (x) => pad + (Wd - 2 * pad) * (x - x0) / (x1 - x0), sy = (y) => Hd - pad - (Hd - 2 * pad) * (y - y0) / (y1 - y0);
+  const top = new Map(hits.slice(0, 10).map((h) => [h.id, h.rank]));
+  let dots = "", lines = "", strong = "";
+  for (const p of pts) {
+    const title = `<title>${esc(shortId(p.id))}\n${esc(p.preview)}</title>`;
+    if (top.has(p.id)) {
+      lines += `<line x1="${sx(q[0])}" y1="${sy(q[1])}" x2="${sx(p.x)}" y2="${sy(p.y)}" stroke="#1d4ed8" stroke-width="1" opacity=".55"/>`;
+      strong += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="6.5" fill="var(--${p.format})" stroke="#111" stroke-width="1.5">${title}</circle>`;
+    } else dots += `<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="3.2" fill="var(--${p.format})" opacity=".45">${title}</circle>`;
+  }
+  const qx = sx(q[0]), qy = sy(q[1]);
+  const star = `<path d="M${qx},${qy - 11} L${qx + 9},${qy + 8} L${qx - 9},${qy + 8} Z" fill="#dc2626" stroke="#fff" stroke-width="1.5"><title>the prompt</title></path>`;
+  return `<svg viewBox="0 0 ${Wd} ${Hd}" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff">${dots}${lines}${strong}${star}</svg>
+    <div class="legend"><span><i style="background:#dc2626;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>the prompt</span><span><i style="background:var(--text)"></i>text</span><span><i style="background:var(--pdf)"></i>pdf</span><span><i style="background:var(--json)"></i>json</span><span><i style="background:var(--csv)"></i>csv</span><span>outlined = 10 nearest chunks</span></div>
+    <p class="muted small">Every dot is one chunk. The 384 dimensions are squeezed into two for this picture, which keeps ${Math.round(100 * mapData.explained)}% of the variation, so the nearest chunks are not always the nearest dots.</p>`;
+}
+
+function slopeChart(t) {
+  const N = 10, rowH = 30, top = 34, Wd = 1080, Hd = top + N * rowH + 14;
+  const xL = 250, xM1 = 395, xM2 = 685, xR = 830;
+  const y = (rank) => top + (rank - 1) * rowH + rowH / 2;
+  const colour = (f) => Object.keys(f.ranks).length > 1 ? "var(--both)" : "bm25" in f.ranks ? "var(--bm25)" : "var(--vector)";
+  const byId = Object.fromEntries(t.fused.map((f) => [f.id, f]));
+  let svg = `<text x="${xL}" y="18" text-anchor="end" font-weight="600" font-size="14">BM25 ranking</text><text x="${(xM1 + xM2) / 2}" y="18" text-anchor="middle" font-weight="600" font-size="14">Fused ranking</text><text x="${xR}" y="18" font-weight="600" font-size="14">Vector ranking</text>`;
+  const label = (id) => esc(shortId(id).slice(0, 40));
+  for (const [name, x, anchor] of [["bm25", xL, "end"], ["vector", xR, "start"]]) {
+    (t.retrievers[name] || []).slice(0, N).forEach((h) => {
+      svg += `<text x="${x + (anchor === "end" ? -8 : 8)}" y="${y(h.rank) + 4}" text-anchor="${anchor}" font-size="12.5" class="sl" data-id="${esc(h.id)}"><tspan fill="#6b675f">#${h.rank} </tspan>${label(h.id)}</text>`;
+    });
+  }
+  t.fused.slice(0, N).forEach((f) => {
+    const c = colour(f), ym = y(f.fused_rank);
+    if (f.ranks.bm25 && f.ranks.bm25 <= N) svg += `<path class="sl" data-id="${esc(f.id)}" d="M${xL},${y(f.ranks.bm25)} C${xL + 80},${y(f.ranks.bm25)} ${xM1 - 80},${ym} ${xM1},${ym}" fill="none" stroke="${c}" stroke-width="2.2" opacity=".8"/>`;
+    if (f.ranks.vector && f.ranks.vector <= N) svg += `<path class="sl" data-id="${esc(f.id)}" d="M${xR},${y(f.ranks.vector)} C${xR - 80},${y(f.ranks.vector)} ${xM2 + 80},${ym} ${xM2},${ym}" fill="none" stroke="${c}" stroke-width="2.2" opacity=".8"/>`;
+    const note = ["bm25", "vector"].filter((n) => f.ranks[n] > N).map((n) => `${n} #${f.ranks[n]}`).join(", ");
+    svg += `<g class="sl" data-id="${esc(f.id)}"><rect x="${xM1}" y="${ym - 12}" width="${xM2 - xM1}" height="24" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>
+      <text x="${xM1 + 8}" y="${ym + 4}" font-size="12.5"><tspan font-weight="700">#${f.fused_rank} </tspan>${label(f.id)}</text>
+      ${note ? `<title>also ${note}</title>` : ""}</g>`;
+  });
+  return `<svg id="slope" viewBox="0 0 ${Wd} ${Hd}" style="width:100%">${svg}</svg>`;
+}
+
+function graphDrawing(g) {
+  const Wd = 640, Hd = 440, cx = Wd / 2, cy = Hd / 2;
+  const ring1 = g.nodes.filter((n) => n.depth === 1), ring2 = g.nodes.filter((n) => n.depth === 2);
+  const pos = { [g.centre]: [cx, cy] }, angle = {};
+  ring1.forEach((n, i) => { angle[n.key] = -Math.PI / 2 + 2 * Math.PI * i / ring1.length; pos[n.key] = [cx + 150 * Math.cos(angle[n.key]) * 1.25, cy + 125 * Math.sin(angle[n.key])]; });
+  const kids = {};
+  for (const n of ring2) {
+    const e = g.edges.find((e) => (e.from === n.key && e.to in angle) || (e.to === n.key && e.from in angle));
+    const parent = e ? (e.from === n.key ? e.to : e.from) : ring1[0].key;
+    (kids[parent] = kids[parent] || []).push(n.key);
+  }
+  for (const [parent, list] of Object.entries(kids)) list.forEach((key, i) => {
+    const a = angle[parent] + (i - (list.length - 1) / 2) * Math.min(0.3, 1.6 / list.length);
+    pos[key] = [cx + 205 * Math.cos(a) * 1.35, cy + 200 * Math.sin(a)];
+  });
+  const colour = { product: "#1d4ed8", supplier: "#b45309", material: "#15803d", country: "#b91c1c", certification: "#7c3aed", category: "#0f766e", collection: "#be185d" };
+  let svg = "";
+  for (const e of g.edges) {
+    const a = pos[e.from], b = pos[e.to];
+    if (!a || !b) continue;
+    svg += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#b9b4a8" stroke-width="1.4"><title>${esc(e.relation)}</title></line>`;
+    if (e.from === g.centre || e.to === g.centre) svg += `<text x="${(a[0] + b[0]) / 2}" y="${(a[1] + b[1]) / 2 - 3}" font-size="12" fill="#8a857b" text-anchor="middle">${esc(e.relation.replaceAll("_", " "))}</text>`;
+  }
+  for (const n of g.nodes) {
+    const [x, y] = pos[n.key] || [cx, cy], centre = n.key === g.centre;
+    const anchor = centre ? "middle" : x < cx - 20 ? "end" : x > cx + 20 ? "start" : "middle";
+    const dx = anchor === "end" ? -13 : anchor === "start" ? 13 : 0, dy = centre ? -20 : anchor === "middle" ? (y < cy ? -14 : 25) : 5;
+    svg += `<circle cx="${x}" cy="${y}" r="${centre ? 14 : 9}" fill="${colour[n.type] || "#666"}" stroke="#fff" stroke-width="2"><title>${esc(n.type)}: ${esc(n.label)}</title></circle>
+      <text x="${x + dx}" y="${y + dy}" font-size="${centre ? 18 : 15}" font-weight="${centre ? 700 : 400}" text-anchor="${anchor}">${esc(n.label.slice(0, 26))}</text>`;
+  }
+  const types = [...new Set(g.nodes.map((n) => n.type))];
+  return `<h3>The part of the graph that was read</h3><svg viewBox="-130 -10 ${Wd + 260} ${Hd + 20}" style="width:100%;border:1px solid var(--line);border-radius:8px;background:#fff">${svg}</svg>
+    <div class="legend">${types.map((ty) => `<span><i style="background:${colour[ty] || "#666"}"></i>${ty}</span>`).join("")}</div>`;
+}
+
+function drawStage() {
+  $("stage").innerHTML = RENDER[STAGES[step].key](trace);
+  const slope = $("slope");
+  if (slope) {
+    slope.onmouseover = (event) => {
+      const el = event.target.closest(".sl");
+      slope.querySelectorAll(".sl").forEach((s) => { s.style.opacity = !el || s.dataset.id === el.dataset.id ? "" : ".15"; });
+    };
+    slope.onmouseleave = () => slope.querySelectorAll(".sl").forEach((s) => { s.style.opacity = ""; });
+  }
+}
+
+/* ---------- ingestion view ---------- */
+const ingest = { loaded: false, files: [], strategies: [], file: null, doc: null };
+const LOADER = {
+  text: "TextLoader: the whole file becomes one Document. Splitting it up is left to the chunker.",
+  json: "JsonLoader: one Document per object in the array, written out as \"key: value\" lines so that search sees field names next to their values.",
+  csv: "CsvLoader: one Document per row, written out as \"column: value\" lines.",
+  pdf: "PdfLoader: one Document per page (text extracted with pypdf), so every chunk can cite its page number. The raw file is binary and cannot be shown.",
+};
+async function loadFiles() {
+  const data = await api("/api/files");
+  ingest.loaded = true; ingest.files = data.files; ingest.strategies = data.strategies;
+  $("files").innerHTML = data.files.map((f) => `<div class="f" data-path="${esc(f.path)}"><span>${esc(f.path.split("/").pop())}</span><span class="badge ${f.format}">${f.format}</span></div>`).join("");
+  $("files").onclick = (event) => { const el = event.target.closest(".f"); if (el) openFile(el.dataset.path); };
+  for (const side of ["a", "b"]) {
+    $("lab-" + side).innerHTML = `<div class="controls"><b>${side.toUpperCase()}</b>
+      <select id="s-${side}">${data.strategies.map((s) => `<option>${s}</option>`).join("")}</select>
+      <label class="small">size <input type="number" id="n-${side}" min="10" max="1000" step="10" value="200"></label>
+      <label class="small">overlap <input type="number" id="o-${side}" min="0" max="200" step="5" value="0"></label></div>
+      <div id="c-${side}"></div>`;
+    for (const id of ["s-", "n-", "o-"]) $(id + side).onchange = () => chunkSide(side);
+  }
+  openFile(data.files.find((f) => f.format === "text")?.path || data.files[0].path);
+}
+async function openFile(path) {
+  const file = await api("/api/file?path=" + encodeURIComponent(path));
+  ingest.file = file;
+  document.querySelectorAll("#files .f").forEach((el) => el.classList.toggle("on", el.dataset.path === path));
+  $("docs-title").textContent = `Documents (${file.total_documents})`;
+  $("loader-note").textContent = LOADER[file.format] || "";
+  $("raw-box").classList.toggle("hidden", file.raw === null);
+  $("raw").textContent = file.raw || "";
+  $("docs").innerHTML = file.documents.map((d) => `<div class="doc" data-id="${esc(d.id)}"><div class="mono small">${esc(d.id)} <span class="muted">· ${d.words} words</span></div>${clip(esc(d.text))}</div>`).join("") +
+    (file.total_documents > file.documents.length ? `<p class="muted small">… and ${file.total_documents - file.documents.length} more.</p>` : "");
+  $("docs").onclick = (event) => { const el = event.target.closest(".doc"); if (el) openDoc(el.dataset.id); };
+  const spec = ingest.files.find((f) => f.path === path).chunking;
+  $("s-a").value = spec.strategy; $("n-a").value = spec.size || 200; $("o-a").value = spec.overlap ?? spec.overlap_sentences ?? 0;
+  $("s-b").value = "fixed"; $("n-b").value = 80; $("o-b").value = 0;
+  openDoc(file.documents[0].id);
+}
+function openDoc(id) {
+  ingest.doc = id;
+  document.querySelectorAll("#docs .doc").forEach((el) => el.classList.toggle("on", el.dataset.id === id));
+  chunkSide("a"); chunkSide("b");
+}
+async function chunkSide(side) {
+  const strategy = $("s-" + side).value;
+  const box = $("c-" + side);
+  try {
+    const data = await api(`/api/chunk?doc=${encodeURIComponent(ingest.doc)}&strategy=${strategy}&size=${$("n-" + side).value}&overlap=${$("o-" + side).value}`);
+    const max = Math.max(...data.chunks.map((c) => c.words), 1);
+    const note = { record: "the whole Document is one chunk", fixed: "a window of N words, cut wherever it falls", sentence: "whole sentences packed up to N words (overlap counted in sentences)", recursive: "split at paragraphs first, then lines, sentences, words" }[strategy] || "";
+    const hasHeader = data.chunks.some((c) => c.header);
+    box.innerHTML = `<p class="muted small">${note}${hasHeader ? '<br><span class="hd">green line</span> = header added so the chunk still says where it comes from' : ""}<br><b>${data.chunks.length} chunk${data.chunks.length === 1 ? "" : "s"}</b>, largest ${max} words</p>
+      <div class="sizes">${data.chunks.map((c) => `<div style="height:${100 * c.words / max}%" title="${c.words} words"></div>`).join("")}</div>
+      <div class="scroll">${data.chunks.map((c, i) => {
+        let text = esc(c.text);
+        if (c.overlap_words) {
+          const m = c.text.match(new RegExp(`^(\\S+\\s+){${c.overlap_words - 1}}\\S+`));
+          if (m) text = `<span class="ov" title="repeated from the previous chunk">${esc(m[0])}</span>` + esc(c.text.slice(m[0].length));
+        }
+        const header = c.header ? `<span class="hd" title="Added by the pipeline: where this chunk comes from">${esc(c.header)}</span>\n` : "";
+        return `<div class="chunk"><div class="head"><span>chunk ${i}</span><span>${c.words} words${c.overlap_words ? `, ${c.overlap_words} repeated` : ""}</span></div>${header}${text}</div>`;
+      }).join("")}</div>`;
+  } catch (error) { box.innerHTML = `<div class="verdict no">${esc(error.message)}</div>`; }
+}
+</script>
+</body>
+</html>

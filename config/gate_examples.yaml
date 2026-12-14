@@ -1,0 +1,72 @@
+# Example prompts for the retrieval gate (see src/ragdemo/gate.py).
+# Add a line here whenever the gate gets a prompt wrong; no code change needed.
+
+# Prompts that need Fernhill's own documents or data to answer.
+retrieve:
+  - What is your refund policy?
+  - Can I send back a jumper I already washed?
+  - How much does delivery to Germany cost?
+  - Do you ship to Switzerland?
+  - When will my parcel arrive?
+  - My order has not turned up yet
+  - Which size should I pick if my chest is 96 cm?
+  - Do your jeans run small?
+  - How do I wash a wool sweater?
+  - Can I put my rain jacket in the dryer?
+  - I need a jacket for cold winter commutes
+  - Recommend something light to wear on a beach holiday
+  - What do you have for trail running in the cold?
+  - Is the linen dress available in white?
+  - How much is the cashmere hat?
+  - Tell me about product KN-3001
+  - What goes well with the denim jacket?
+  - What do customers say about the hiking socks?
+  - Are there any complaints about the softshell?
+  - Is the parka in stock in size large?
+  - Where does your cotton come from?
+  - Which factory makes your knitwear?
+  - Are your suppliers audited?
+  - What are your carbon reduction goals?
+  - Is your wool ethically sourced?
+  - Who started the company?
+  - Where are your shops?
+  - Do you fix damaged clothes?
+  - What payment options are there?
+  - How do loyalty points work?
+  - How many orders were returned last month?
+  - What did customer C-014 buy?
+
+# Prompts that can be answered without any company knowledge.
+skip:
+  - Hi there
+  - Good morning
+  - Hey, what's up?
+  - Thanks a lot!
+  - That was helpful, thank you
+  - Goodbye
+  - Who are you?
+  - What can you do?
+  - Tell me a joke
+  - Compose a limerick about cats
+  - Write a short story about a dragon
+  - What is the capital of France?
+  - Who wrote Hamlet?
+  - How far is the moon from the earth?
+  - What is 17 times 23?
+  - Solve x squared equals 49
+  - Translate "good night" into Spanish
+  - How do you say thank you in Japanese?
+  - Fix this Python function for me
+  - Explain what a database index is
+  - What is the difference between TCP and UDP?
+  - Summarise the plot of Romeo and Juliet
+  - Give me a recipe for pancakes
+  - What should I cook for dinner tonight?
+  - What is the weather like today?
+  - Explain photosynthesis in simple terms
+  - Help me write a cover letter
+  - What year did the Berlin Wall fall?
+  - Suggest a name for my cat
+  - Can you proofread this paragraph?
+  - How do I learn to play the guitar?
+  - What is the meaning of life?

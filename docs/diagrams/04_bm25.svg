@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#f6f5f1"/>
+<text x="70" y="82" font-size="46" text-anchor="start" font-weight="700" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">BM25: keyword search</text>
+<text x="70" y="124" font-size="25" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">The prompt becomes tokens. Chunks score for the tokens they contain.</text>
+<rect x="0" y="816" width="1600" height="84" rx="0" fill="#1f3a5f"/>
+<text x="70" y="868" font-size="27" text-anchor="start" font-weight="600" fill="#ffffff" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Exact and fast, and blind to meaning: no shared word, no match.</text>
+<text x="70" y="200" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">1  Tokenize the prompt</text>
+<rect x="70" y="222" width="134.0" height="92" rx="12" fill="#f1efea" stroke="#cfcabf" stroke-width="2"/>
+<text x="137.0" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve" text-decoration="line-through">Can</text>
+<text x="137.0" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">stopword</text>
+<rect x="218.0" y="222" width="134.0" height="92" rx="12" fill="#f1efea" stroke="#cfcabf" stroke-width="2"/>
+<text x="285.0" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve" text-decoration="line-through">I</text>
+<text x="285.0" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">stopword</text>
+<rect x="366.0" y="222" width="136" height="92" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="434.0" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">return</text>
+<text x="434.0" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">return</text>
+<rect x="516.0" y="222" width="134.0" height="92" rx="12" fill="#f1efea" stroke="#cfcabf" stroke-width="2"/>
+<text x="583.0" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve" text-decoration="line-through">the</text>
+<text x="583.0" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#a8a399" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">stopword</text>
+<rect x="664.0" y="222" width="136" height="92" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="732.0" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">washed</text>
+<text x="732.0" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">wash</text>
+<rect x="814.0" y="222" width="153" height="92" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="890.5" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">TS-1042</text>
+<text x="890.5" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">ts-1042</text>
+<rect x="981.0" y="222" width="153" height="92" rx="12" fill="#ffffff" stroke="#b45309" stroke-width="2"/>
+<text x="1057.5" y="258" font-size="25" text-anchor="middle" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">jackets</text>
+<text x="1057.5" y="296" font-size="19" text-anchor="middle" font-weight="400" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">jacket</text>
+<text x="1178.0" y="252.0" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">lowercase, drop common words,</text>
+<text x="1178.0" y="280.98" font-size="21" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">strip endings, keep codes whole</text>
+<text x="70" y="384" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">2  Look the tokens up in the index</text>
+<rect x="70" y="404" width="700" height="300" rx="12" fill="#ffffff" stroke="#cfcabf" stroke-width="2"/>
+<text x="96" y="444" font-size="19" text-anchor="start" font-weight="600" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">token</text>
+<text x="300" y="444" font-size="19" text-anchor="start" font-weight="600" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">chunks that contain it</text>
+<line x1="90" y1="458" x2="750" y2="458" stroke="#cfcabf" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="492" font-size="22" text-anchor="start" font-weight="600" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">return</text>
+<text x="300" y="492" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">returns_policy #0, #1, #2, faq #1, …</text>
+<text x="748" y="492" font-size="18" text-anchor="end" font-weight="600" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">common</text>
+<line x1="90" y1="514" x2="750" y2="514" stroke="#cfcabf" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="548" font-size="22" text-anchor="start" font-weight="600" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">wash</text>
+<text x="300" y="548" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">care_guide #0, #1, returns_policy #1, …</text>
+<text x="748" y="548" font-size="18" text-anchor="end" font-weight="600" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">common</text>
+<line x1="90" y1="570" x2="750" y2="570" stroke="#cfcabf" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="604" font-size="22" text-anchor="start" font-weight="600" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">jacket</text>
+<text x="300" y="604" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">products JK-4001, JK-4005, …</text>
+<text x="748" y="604" font-size="18" text-anchor="end" font-weight="600" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">common</text>
+<line x1="90" y1="626" x2="750" y2="626" stroke="#cfcabf" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="660" font-size="22" text-anchor="start" font-weight="600" fill="#b45309" font-family="Cascadia Code, Consolas, Menlo, monospace" xml:space="preserve">ts-1042</text>
+<text x="300" y="660" font-size="19" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">products TS-1042, inventory rows 1–13</text>
+<text x="748" y="660" font-size="18" text-anchor="end" font-weight="600" fill="#b91c1c" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">rare</text>
+<text x="850" y="384" font-size="27" text-anchor="start" font-weight="700" fill="#1f3a5f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">3  Score: three ideas</text>
+<rect x="850" y="404" width="680" height="88" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="876" y="442" font-size="25" text-anchor="start" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">More matching tokens</text>
+<text x="876" y="472" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">a chunk scores for every prompt token it contains</text>
+<rect x="850" y="506" width="680" height="88" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="876" y="544" font-size="25" text-anchor="start" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Rare tokens count more</text>
+<text x="876" y="574" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">“ts-1042” says far more than “return”</text>
+<rect x="850" y="608" width="680" height="88" rx="12" fill="#fdf3e7" stroke="#b45309" stroke-width="2"/>
+<text x="876" y="646" font-size="25" text-anchor="start" font-weight="700" fill="#b45309" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Short chunks win ties</text>
+<text x="876" y="676" font-size="20" text-anchor="start" font-weight="400" fill="#1c1b19" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">the same match in fewer words is more on topic</text>
+<text x="70" y="764" font-size="23" text-anchor="start" font-weight="400" fill="#6b675f" font-family="Segoe UI, system-ui, Helvetica, Arial, sans-serif" xml:space="preserve">Good at: names, product codes, order numbers.     Bad at: “something warm for a rainy hike”.</text>
+</svg>

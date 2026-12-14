@@ -1,0 +1,218 @@
+# Evaluation set for the Fernhill sample corpus. Run with: ragdemo eval
+#
+# Each question lists what a correct context must contain. A context item
+# counts as correct when its id starts with `source` and its text contains
+# every string under `contains` (case-insensitive). Judging by text rather
+# than by chunk id keeps the set valid when the chunking strategy changes.
+# Several `expect` entries mean any one of them is enough.
+#
+# Questions without `expect` are off-topic: the prompt should come back unchanged.
+#
+# Keep this set separate from the prompts used for tuning: none of these
+# appear in config/gate_examples.yaml or in the threshold regression tests.
+
+# -- policies, FAQ, guides (markdown) ---------------------------------------
+- prompt: I bought a coat on 2 December as a present, until when can it go back?
+  category: text
+  expect: [{source: text/returns_policy.md, contains: ["31 January"]}]
+- prompt: how quickly will I get my money back after returning something?
+  category: text
+  expect: [{source: text/returns_policy.md, contains: ["5 business days"]}]
+- prompt: can I swap my jumper for a bigger size?
+  category: text
+  expect: [{source: text/returns_policy.md, contains: ["do not ship direct exchanges"]}]
+- prompt: what does it cost to send something back from the UK?
+  category: text
+  expect: [{source: text/returns_policy.md, contains: ["6.95"]}]
+- prompt: the zip on my jacket broke after a year, what now?
+  category: text
+  expect:
+    - {source: text/returns_policy.md, contains: ["within 2 years"]}
+    - {source: text/faq.md, contains: ["replacing a zip"]}
+- prompt: what's the price of next-day delivery?
+  category: text
+  expect: [{source: text/shipping_policy.md, contains: ["12.95"]}]
+- prompt: until what time can I order for same-day dispatch?
+  category: text
+  expect: [{source: text/shipping_policy.md, contains: ["14:00"]}]
+- prompt: which courier delivers my parcel?
+  category: text
+  expect: [{source: text/shipping_policy.md, contains: ["PostNL"]}]
+- prompt: my package still hasn't shown up after two weeks
+  category: text
+  expect: [{source: text/shipping_policy.md, contains: ["10 business days"]}]
+- prompt: can I pay with Klarna?
+  category: text
+  expect: [{source: text/faq.md, contains: ["Klarna"]}]
+- prompt: how many points do I need for gold status?
+  category: text
+  expect: [{source: text/faq.md, contains: ["800 points"]}]
+- prompt: is any of your stuff vegan?
+  category: text
+  expect: [{source: text/faq.md, contains: ["not vegan"]}]
+- prompt: what are the opening hours of the Amsterdam shop?
+  category: text
+  expect: [{source: text/faq.md, contains: ["10:00 to 18:30"]}]
+- prompt: can I cancel an order I just placed?
+  category: text
+  expect: [{source: text/faq.md, contains: ["60 minutes"]}]
+- prompt: I'm between a medium and a large in a sweater, which one should I take?
+  category: text
+  expect: [{source: text/size_guide.md, contains: ["size up for knitwear"]}]
+- prompt: what waist measurement is a size 32 trouser?
+  category: text
+  expect: [{source: text/size_guide.md, contains: ["81-83"]}]
+- prompt: how should I store a cashmere jumper?
+  category: text
+  expect: [{source: text/care_guide.md, contains: ["cedar"]}]
+- prompt: how often should a waterproof jacket be washed?
+  category: text
+  expect: [{source: text/care_guide.md, contains: ["10 to 12 days"]}]
+- prompt: will my new jeans stain my sofa?
+  category: text
+  expect: [{source: text/care_guide.md, contains: ["indigo"]}]
+- prompt: who are the founders of Fernhill?
+  category: text
+  expect: [{source: text/about.md, contains: ["Marieke Doorn"]}]
+- prompt: how many people work at Fernhill?
+  category: text
+  expect: [{source: text/about.md, contains: ["46 people"]}]
+- prompt: is Fernhill a B Corp?
+  category: text
+  expect: [{source: text/about.md, contains: ["B Corporation"]}]
+
+# -- reports (PDF, including tables) ----------------------------------------
+- prompt: what's the maximum weekly overtime allowed at your suppliers?
+  category: pdf
+  expect: [{source: pdf/supplier_handbook.pdf, contains: ["12 hours a week"]}]
+- prompt: what is the minimum order quantity for Highland Yarn?
+  category: pdf
+  expect: [{source: pdf/supplier_handbook.pdf, contains: ["150 pieces"]}]
+- prompt: how much shrinkage is acceptable in fabric?
+  category: pdf
+  expect: [{source: pdf/supplier_handbook.pdf, contains: ["Max 3%"]}]
+- prompt: which supplier failed its audit?
+  category: pdf
+  expect: [{source: pdf/sustainability_report_2025.pdf, contains: ["scored below the threshold"]}]
+- prompt: what share of your fabric is organic cotton?
+  category: pdf
+  expect: [{source: pdf/sustainability_report_2025.pdf, contains: ["Organic cotton 34%"]}]
+- prompt: how many garments were repaired last year?
+  category: pdf
+  expect: [{source: pdf/sustainability_report_2025.pdf, contains: ["3,870"]}]
+- prompt: what is the emissions target per garment for 2030?
+  category: pdf
+  expect: [{source: pdf/sustainability_report_2025.pdf, contains: ["9.0 kg"]}]
+- prompt: how much did you donate to restoration projects?
+  category: pdf
+  expect: [{source: pdf/sustainability_report_2025.pdf, contains: ["212,000"]}]
+
+# -- finding a product from a description (JSON) -----------------------------
+- prompt: I need a coat for waiting at freezing train stations
+  category: product
+  expect: [{source: "json/products.json:JK-4005"}]
+- prompt: a breathable shirt for a very hot climate
+  category: product
+  expect: [{source: "json/products.json:SH-2010"}]
+- prompt: do you sell a soft winter hat?
+  category: product
+  expect: [{source: "json/products.json:AC-7003"}]
+- prompt: something to wear under hiking trousers on cold mornings
+  category: product
+  expect: [{source: "json/products.json:TR-5015"}]
+- prompt: a bag for grocery shopping
+  category: product
+  expect: [{source: "json/products.json:AC-7008"}]
+- prompt: windproof jacket for running in the hills
+  category: product
+  expect: [{source: "json/products.json:JK-4010"}]
+- prompt: a dress I can wear to the office in winter
+  category: product
+  expect: [{source: "json/products.json:DR-6005"}]
+
+# -- customer reviews (CSV rows) ---------------------------------------------
+- prompt: did anyone complain about the softshell leaking in rain?
+  category: review
+  expect: [{source: csv/reviews.csv, contains: ["Not for real rain"]}]
+- prompt: does the lambswool cardigan shed?
+  category: review
+  expect: [{source: csv/reviews.csv, contains: ["sheds at first"]}]
+- prompt: do the hiking socks prevent blisters?
+  category: review
+  expect:
+    - {source: csv/reviews.csv, contains: ["No blisters"]}
+    - {source: "json/products.json:AC-7001", contains: ["blisters"]}
+
+# -- relations between records (knowledge graph) -----------------------------
+- prompt: which products are made with fabric from Italy?
+  category: graph
+  expect: [{source: "graph:country/Italy", contains: ["Lanificio Alpino", "Alpine Merino Crew"]}]
+- prompt: what should I wear with the Tundra parka?
+  category: graph
+  expect: [{source: "graph:product/JK-4005", contains: ["Cairn Cashmere Beanie"]}]
+- prompt: who makes the fabric for the Dockside Denim Jacket?
+  category: graph
+  expect: [{source: "graph:product/JK-4020", contains: ["Anatolia Denim"]}]
+- prompt: which suppliers hold the Global Recycled Standard?
+  category: graph
+  expect: [{source: "graph:certification", contains: ["Nordvik Tekstil", "Saigon Performance Fabrics"]}]
+- prompt: what's in the Coastal Summer collection?
+  category: graph
+  expect: [{source: "graph:collection/Coastal Summer", contains: ["Saltwind Linen Dress"]}]
+- prompt: which of your products contain cashmere?
+  category: graph
+  expect: [{source: "graph:material/cashmere", contains: ["Cairn Cashmere Beanie"]}]
+- prompt: where is the wool in the Ember dress from?
+  category: graph
+  expect: [{source: "graph:product/DR-6005", contains: ["Italy"]}]
+
+# -- counting, summing, sorting (SQL) ----------------------------------------
+# Expected values were computed from the CSV files independently of sql.py.
+- prompt: how many Ridge softshell jackets do you have in stock?
+  category: sql
+  expect: [{source: "sql:product_stock/JK-4010", contains: ["214 units"]}]
+- prompt: which knitwear sells best?
+  category: sql
+  expect: [{source: "sql:best_sellers", contains: ["Alpine Merino Crew (KN-3001): 11 units"]}]
+- prompt: what's the status of ORD-10064?
+  category: sql
+  expect: [{source: "sql:order_status/ORD-10064", contains: ["delivered"]}]
+- prompt: what has customer C-011 bought?
+  category: sql
+  expect: [{source: "sql:customer_orders/C-011", contains: ["ORD-10081"]}]
+- prompt: how much revenue came from the Netherlands?
+  category: sql
+  expect: [{source: "sql:sales_summary", contains: ["EUR 4540"]}]
+- prompt: which dresses are running low?
+  category: sql
+  expect: [{source: "sql:low_stock", contains: ["DR-6001-WHI-L", "DR-6005-CHA-XS"]}]
+- prompt: what's the average rating of the Harbour tee?
+  category: sql
+  expect: [{source: "sql:product_rating/TS-1042", contains: ["4.0 out of 5"]}]
+- prompt: what is your most expensive item?
+  category: sql
+  expect: [{source: "sql:most_expensive", contains: ["Tundra Insulated Parka"]}]
+# The next two have no SQL template. They are here to keep the score honest.
+- prompt: how many customers are in the Gold tier?
+  category: sql
+  expect: [{source: "sql:", contains: ["Gold"]}]
+- prompt: what was the best month for sales?
+  category: sql
+  expect: [{source: "sql:", contains: ["month"]}]
+
+# -- off-topic: the prompt should come back unchanged ------------------------
+- {prompt: "good evening!", category: off_topic}
+- {prompt: "cheers, that's all I needed", category: off_topic}
+- {prompt: "what's the square root of 144?", category: off_topic}
+- {prompt: "write a haiku about the sea", category: off_topic}
+- {prompt: "who painted the Mona Lisa?", category: off_topic}
+- {prompt: "how do I center a div in CSS?", category: off_topic}
+- {prompt: "recommend a good sci-fi novel", category: off_topic}
+- {prompt: "what's the population of Canada?", category: off_topic}
+- {prompt: "convert 5 miles to kilometres", category: off_topic}
+- {prompt: "tell me a fun fact about octopuses", category: off_topic}
+- {prompt: "how do I reverse a string in Python?", category: off_topic}
+# Three that sit close to the domain on purpose.
+- {prompt: "cheapest flight to Paris", category: off_topic}
+- {prompt: "what's a good name for a clothing brand?", category: off_topic}
+- {prompt: "how do I remove a red wine stain from a carpet?", category: off_topic}
