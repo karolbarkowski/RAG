@@ -1,0 +1,38 @@
+TYTUŁ:
+RAG na przykładzie. Dlaczego jest tak trudno skoro wszyscy twierdzą, że jest łatwo?
+
+
+PLAN:
+- Wstęp i omówienie - krótki wstęp o tym czym w ogóle jest RAG. Potem omawiamy hipotetyczną sytuację 
+gdzie wchodzimy do firmy jako eksert, który musi zaprojektować system korzystający z RAG.
+Przeanalizujemy przykładowe rozwiązanie pod kątem tego jakie problemy mogą trafić się po drodze.
+
+- demo nr 1 - rezentacja gotowego rozwiązania - czyli to, co chcemy uzyskać.
+
+- Krok 1 - ładowanie plików - w firmie pliki to podstawa. Omówimy jak radzić sobie z różnymi typami (txt, json, csv, pdf, itp).
+
+- Krok 2 - dzielimy pliki - RAG nie może działać na całych plikach. Potrzebny jest algorytm, ktory je podzieli na mniejsze kawałki. Omawiamy jakie opcje są dostęne oraz konsekwencje ich użycia.
+
+- Krok 3 - szukamy przez BM25 - przykład "tradycyjnego" przeszukiwania, nastawionego na słowa kluczowe
+
+- Krok 4 - szukamy przez wektory - przykład szyukania semantycznego, opaartego na znaczeniu pytania a nie na słowach kluczowych
+
+- Krok 5 - oceniamy i łączymy wyniki
+
+- Krok 6 - zawężamy wyniki przez ocenę przydatności pod kątem zadanego pytania
+
+- Krok 7 - dokładamy szukanie z grafu i bazy danych
+
+- Krok 8 - routing i brama - czyli kto decyduje o tym jaka metoda szukania zostanie użyta i czy w ogóle powinniśmy odpalić zapytanie
+
+- Krok 9 - zabezpieczamy się - rozmowa o tym jak uniknąć wyciekania danych firmy w świat, jak zdefiniować poziomy dostępu, itp.
+
+- Krok 10 - szukanie gotowe, sklejamy finałowego prompta
+
+- Czy to działa? Ocena wyników oraz dyskusja o tym jak walidować wcześniejsze etapy
+
+- Omówienie co dalej i czego brakuje w pokazanym rozwiązaniu.
+
+
+OPCJONALNIE, jak starczy czasu
+- demo nr 2 - "semantic search" czyli przykład tego jak szukać produktów bez słów kluczowych oraz filtrów.
